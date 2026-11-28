@@ -1,0 +1,38 @@
+{
+  "number": 40,
+  "slug": "ogrenci-paketi-web-sitesi",
+  "commentWord": "SİTE",
+  "date": "2026-11-28",
+  "category": "Öğrenciler",
+  "title": "Öğrenci paketiyle 0 TL'ye kendi web siten: GitHub Student Pack + Claude veya Antigravity",
+  "excerpt": "Okul mailinle GitHub Student Developer Pack'ten bedava alan adı al, siteni yapay zekâya yazdır, GitHub Pages ile ücretsiz yayına al.",
+  "blocks": [
+    { "type": "link", "label": "GitHub Student Developer Pack", "url": "https://education.github.com/pack", "note": "Okul mailinle başvur · öğrencilere ücretsiz" },
+    { "type": "link", "label": "Claude", "url": "https://claude.ai", "note": "Siteni yazdırmak için" },
+    { "type": "link", "label": "Google Antigravity", "url": "https://antigravity.google", "note": "Google'ın yapay zekâ destekli kod aracı" },
+    { "type": "link", "label": "GitHub Pages", "url": "https://pages.github.com", "note": "Siteni ücretsiz yayına al" },
+    { "type": "h2", "text": "1. Öğrenci paketine başvur" },
+    { "type": "steps", "items": [
+      "education.github.com/pack adresine gir, GitHub hesabınla giriş yap.",
+      "Okul mailini ekle ve öğrenci belgeni (öğrenci kartı ya da e-Devlet öğrenci belgesi) yükle.",
+      "Onay genelde birkaç gün sürer; onaylanınca paketteki teklifler açılır."
+    ] },
+    { "type": "h2", "text": "2. Bedava alan adını al" },
+    { "type": "steps", "items": [
+      "Namecheap: 1 yıllık .me alan adı + 1 yıl SSL sertifikası.",
+      ".TECH: 1 yıllık .tech alan adı.",
+      "Paket sayfasında teklifin yanındaki bağlantıdan git; öğrenci hesabınla eşleşmesi gerekiyor."
+    ] },
+    { "type": "h2", "text": "3. Siteni yapay zekâya yazdır" },
+    { "type": "prompt", "label": "Kişisel site promptu", "text": "Bana kendimi anlatan, modern, tek sayfalık kişisel bir web sitesi yap.\n\nBilgilerim:\n- Adım: ____\n- Bölümüm ve sınıfım: ____\n- 3 projem (kısa açıklamalarıyla): ____\n- İletişim: e-posta ve LinkedIn/GitHub linklerim: ____\n\nİstekler:\n- Bölümler: hakkımda, projelerim (kartlar halinde), iletişim.\n- Sade HTML, CSS ve JavaScript kullan; tek bir index.html dosyası olsun.\n- Telefonda da düzgün görünsün, hızlı açılsın.\n- Renkler sakin ve modern olsun.\n- Sonunda dosyayı GitHub Pages'te nasıl yayınlayacağımı adım adım anlat." },
+    { "type": "tip", "text": "Beğenmediğin yeri aynı sohbette söyle: \"rengi yeşil yap\", \"projeleri kart yap\", \"fotoğrafımı ekle\". Kod bilmen gerekmiyor." },
+    { "type": "h2", "text": "4. GitHub Pages ile yayına al" },
+    { "type": "steps", "items": [
+      "GitHub'da yeni bir repo aç (adı kullaniciadin.github.io olursa adresin de bu olur).",
+      "index.html dosyasını \"Add file → Upload files\" ile yükle.",
+      "Settings → Pages → \"Deploy from a branch\" seç, main dalını kaydet. Birkaç dakikada siten yayında.",
+      "Alan adını bağlamak için aynı sayfada \"Custom domain\" kutusuna alan adını yaz; alan adı panelinde GitHub'ın verdiği DNS kayıtlarını ekle."
+    ] },
+    { "type": "tip", "text": "Paketteki teklifler ve süreler zamanla değişebilir; başvurmadan önce education.github.com/pack sayfasından güncel listeye bak." }
+  ]
+}
