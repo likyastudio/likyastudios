@@ -1,0 +1,28 @@
+{
+  "number": 42,
+  "slug": "claude-video-kurgu",
+  "commentWord": "KURGU",
+  "date": "2026-11-29",
+  "category": "Claude Code",
+  "title": "Claude'u video kurgucusuna çeviren 5 ücretsiz araç: Ghost Editor, Whisper, FFmpeg skill, Claude Shorts, HyperFrames",
+  "excerpt": "Claude Code ile ham çekimi kes, altyazı çıkar, uzun videodan dikey klip yap ve HTML'den hareketli grafik video üret.",
+  "blocks": [
+    { "type": "link", "label": "Ghost Editor", "url": "https://github.com/kurbaitaev/ghost-editor", "note": "Ham çekimden kesilmiş, efektli reels · MIT · şimdilik Apple silicon Mac" },
+    { "type": "link", "label": "Whisper (OpenAI)", "url": "https://github.com/openai/whisper", "note": "Konuşmayı kelime zamanlarıyla yazıya döker · MIT" },
+    { "type": "link", "label": "FFmpeg skill", "url": "https://github.com/kajisho5/ffmpeg-skill", "note": "Kes, birleştir, dönüştür; çıktısını kendi kontrol eder · MIT" },
+    { "type": "link", "label": "Claude Shorts", "url": "https://github.com/AgriciDaniel/claude-shorts", "note": "Uzun videodan dikey klipler + animasyonlu altyazı · MIT" },
+    { "type": "link", "label": "HyperFrames (HeyGen)", "url": "https://github.com/heygen-com/hyperframes", "note": "HTML/CSS/JS'ten MP4 video · Apache 2.0" },
+    { "type": "h2", "text": "Kurulum" },
+    { "type": "prompt", "label": "Ghost Editor: Claude Code'a yapıştır", "text": "Install the ghost-editor skill: clone https://github.com/kurbaitaev/ghost-editor into ~/.claude/skills/ghost-editor and follow its docs/INSTALL." },
+    { "type": "prompt", "label": "Diğer 4 aracın komutları", "text": "pip install -U openai-whisper\nnpx ffmpeg-skill\ngit clone https://github.com/AgriciDaniel/claude-shorts.git\nnpx skills add heygen-com/hyperframes" },
+    { "type": "h2", "text": "Denemek için örnek istekler" },
+    { "type": "steps", "items": [
+      "Ghost Editor: \"~/Downloads/video.mov dosyasını Clean OS stilinde bir reels'e çevir.\"",
+      "Whisper: \"Bu videonun konuşmasını Türkçe altyazı (.srt) olarak çıkar.\"",
+      "FFmpeg skill: \"İlk 3 saniyeyi kes, iki klibi birleştir, 1080x1920 dikey yap.\"",
+      "Claude Shorts: \"Bu 20 dakikalık podcastten en iyi 3 anı bul, dikey klip yap.\"",
+      "HyperFrames: \"Başlığı aşağıdan kayarak gelen 10 saniyelik bir tanıtım videosu yap.\""
+    ] },
+    { "type": "tip", "text": "Senaryo ve sahnelerin nasıl akacağı yine senden; bu araçlar kurgu işini hızlandırır. Video için yüzlerce skill'in güncel listesi: github.com/zhuyansen/awesome-claude-video-skills" }
+  ]
+}
