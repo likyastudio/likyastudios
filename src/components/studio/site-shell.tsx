@@ -213,7 +213,7 @@ const FOOTER_COLS: { title: string; links: [string, string][] }[] = [
   {
     title: "Legal",
     links: [
-      ["/privacy", "Gizlilik"],
+      ["/privacy", "Gizlilik Politikası"],
       ["/terms", "Kullanım Koşulları"],
       ["/cookies", "Çerezler"],
       ["/kvkk", "KVKK"],
@@ -226,7 +226,7 @@ const FOOTER_COLS: { title: string; links: [string, string][] }[] = [
       ["https://www.instagram.com/likyastudios/", "Instagram"],
       ["https://www.youtube.com/@kadimanadoluu", "YouTube"],
       ["/#sosyal", "Sosyal medyalarımız"],
-      ["mailto:likyastudios@gmail.com", "E-posta"],
+      ["mailto:likyastudios@gmail.com", "likyastudios@gmail.com"],
       ["/press", "Press"],
       ["/brand", "Brand"],
     ],
