@@ -1,0 +1,26 @@
+{
+  "number": 41,
+  "slug": "claude-animasyon-skilleri-2",
+  "commentWord": "EFEKT",
+  "date": "2026-11-29",
+  "category": "Claude Code",
+  "title": "Claude Code'a animasyon öğreten 5 ücretsiz skill: Three.js, GSAP, Design DNA, Motion Design, Genjutsu",
+  "excerpt": "Sitene 3D sahne, akıcı yazı efektleri ve hover animasyonları ekleyen 5 ücretsiz skill; her biri tek komutla kuruluyor.",
+  "blocks": [
+    { "type": "link", "label": "Three.js skill'leri", "url": "https://github.com/CloudAI-X/threejs-skills", "note": "3D sahneler, parçacıklar, ışık ve kamera · MIT" },
+    { "type": "link", "label": "GSAP skill'leri (resmi)", "url": "https://github.com/greensock/gsap-skills", "note": "Yazı açılışları, ScrollTrigger, timeline · MIT" },
+    { "type": "link", "label": "Design DNA", "url": "https://github.com/zanwei/design-dna", "note": "Beğendiğin tasarımın renk, font ve yerleşimini çıkarır · MIT" },
+    { "type": "link", "label": "Motion Design skill (LottieFiles)", "url": "https://github.com/LottieFiles/motion-design-skill", "note": "Zamanlama, easing, mikro etkileşim · MIT" },
+    { "type": "link", "label": "Genjutsu", "url": "https://genjutsu.athevon.dev", "note": "Hover efektleri, tasarım sistemi, bütün site · MIT" },
+    { "type": "h2", "text": "Kurulum" },
+    { "type": "steps", "items": [
+      "Bilgisayarında Node.js yüklü olsun (nodejs.org).",
+      "Terminali aç, projenin klasörüne gir ve istediğin skill'in komutunu çalıştır.",
+      "Sonra Claude Code'a ne istediğini yaz; ilgili skill kendiliğinden devreye girer."
+    ] },
+    { "type": "prompt", "label": "5 kurulum komutu", "text": "npx skills add cloudai-x/threejs-skills\nnpx skills add https://github.com/greensock/gsap-skills\nnpx skills add zanwei/design-dna\nnpx skills add LottieFiles/motion-design-skill\nnpx skills add https://genjutsu.athevon.dev -g" },
+    { "type": "h2", "text": "Denemek için örnek istekler" },
+    { "type": "prompt", "label": "Claude Code'a yaz", "text": "Ana sayfadaki başlığı harf harf açılan bir animasyonla göster, sayfa kaydırıldıkça kartlar sırayla belirsin (GSAP kullan).\n\nArka plana fareyle döndürülebilen, parçacıklardan oluşan bir 3D küre ekle (Three.js kullan).\n\nFiyat kartlarına üzerine gelince hafifçe kalkan, fiziksel hissettiren bir hover efekti ekle. Önce bana fikrini anlat." },
+    { "type": "tip", "text": "Genjutsu komutundaki -g, skill'i yalnız bu proje için değil bütün projelerin için kurar. Skill'leri güncellemek için: npx skills update -g" }
+  ]
+}
