@@ -1,0 +1,22 @@
+{
+  "number": 43,
+  "slug": "adima-kayitli-hat",
+  "commentWord": "HAT",
+  "date": "2026-12-02",
+  "category": "Telefon ve gizlilik",
+  "title": "Adına açılmış hat var mı? e-Devlet'ten 1 dakikada kontrol et",
+  "excerpt": "e-Devlet'teki BTK Mobil Hat Sorgulama hizmetiyle adına kayıtlı tüm mobil hatları ücretsiz gör; tanımadığın hat çıkarsa ne yapacağını öğren.",
+  "blocks": [
+    { "type": "link", "label": "e-Devlet: Mobil Hat Sorgulama (BTK)", "url": "https://www.turkiye.gov.tr/bilgi-teknolojileri-ve-iletisim-kurumu", "note": "BTK'nın e-Devlet hizmetleri sayfası" },
+    { "type": "h2", "text": "Adım adım" },
+    { "type": "steps", "items": [
+      "turkiye.gov.tr adresine T.C. kimlik numaran ve e-Devlet şifrenle (ya da banka/e-imza ile) giriş yap.",
+      "Arama kutusuna \"mobil hat sorgulama\" yaz.",
+      "\"Mobil Hat Sorgulama (Bilgi Teknolojileri ve İletişim Kurumu)\" hizmetini aç.",
+      "Ekranda tüm operatörlerde adına kayıtlı mobil hatlar listelenir. Sorgulama ücretsizdir.",
+      "Listede tanımadığın bir numara varsa kimliğinle o hattın operatörünün mağazasına git ve hattı kapattır.",
+      "Hat senin bilgin dışında açılmışsa savcılığa suç duyurusunda bulunabilirsin."
+    ] },
+    { "type": "tip", "text": "Bu kontrolü yılda birkaç kez yapmak iyi bir alışkanlık. Annenin, babanın hatlarını da onlarla birlikte kontrol edin." }
+  ]
+}

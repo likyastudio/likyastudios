@@ -1,0 +1,23 @@
+{
+  "number": 44,
+  "slug": "notebook-sinav-hazirlat",
+  "commentWord": "NOT",
+  "date": "2026-12-02",
+  "category": "Öğrenciler",
+  "title": "Ders notunu yükle, sınavı o hazırlasın: Gemini Notebook ile zihin haritası, bilgi kartı ve test",
+  "excerpt": "Gemini Notebook'un (eski adıyla NotebookLM) Studio bölümündeki Zihin Haritası, Bilgi Kartları ve Test araçlarıyla ders notundan çalışma materyali çıkar.",
+  "blocks": [
+    { "type": "link", "label": "Gemini Notebook (NotebookLM)", "url": "https://notebooklm.google.com/", "note": "Google hesabınla giriş yap" },
+    { "type": "link", "label": "Google'ın öğrenci rehberi", "url": "https://blog.google/technology/google-labs/notebooklm-student-features/", "note": "Bilgi kartları ve testler hakkında resmi yazı" },
+    { "type": "h2", "text": "Adım adım" },
+    { "type": "steps", "items": [
+      "Yeni bir not defteri aç ve ders notunu, PDF'ini ya da notunun fotoğrafını kaynak olarak yükle.",
+      "Studio bölümünden Zihin Haritası'nı seç: konu ana başlıklar ve dallar halinde tek ekranda çıkar.",
+      "Bilgi Kartları'nı seç: önde soru, arkada cevap. Kart sayısını ayarlayabilirsin.",
+      "Test'i seç: soru sayısını ve zorluğu belirle. Yanlış yaptığın soruda doğru cevabı ve nedenini gösterir.",
+      "Yanlış yaptığın konulardan yeniden kart ya da çalışma rehberi isteyebilirsin."
+    ] },
+    { "type": "prompt", "label": "Özelleştirme için örnek istek", "text": "Bu kaynaktan lise 11. sınıf seviyesinde, sadece 3. ünite konularından 15 soruluk orta zorlukta bir test hazırla. Her sorunun açıklamasında kaynağın hangi bölümüne dayandığını belirt." },
+    { "type": "tip", "text": "Araçlar yüklediğin kaynağa dayanır ama hata yapabilir; sınavda çıkacak önemli bilgileri kitabından kontrol et. Günlük kullanım sınırları hesabına göre değişebilir." }
+  ]
+}
