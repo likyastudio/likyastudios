@@ -1,0 +1,29 @@
+{
+  "number": 45,
+  "slug": "ses-klonu-dolandiricilik",
+  "commentWord": "SES",
+  "date": "2026-12-02",
+  "category": "Güvenlik",
+  "title": "Arayan sen değildin: ses klonu dolandırıcılığına karşı aile rehberi",
+  "excerpt": "Dolandırıcılar kısa bir videodan sesinizi kopyalayıp yakınlarınızı arayabiliyor. Ailece gizli kelime belirleyin, acil para isteyen aramayı kapatıp geri arayın, şüphede 112.",
+  "blocks": [
+    { "type": "h2", "text": "Nasıl oluyor?" },
+    { "type": "p", "text": "Yapay zekâ araçları, sosyal medyada paylaşılan kısa bir videodaki sesi taklit edebiliyor. Dolandırıcı bu sesle bir yakınınızı arar; ağlayarak kaza, gözaltı ya da borç gibi acil bir durum anlatır ve hemen para ister. Arayan numara bile tanıdık görünebilir." },
+    { "type": "h2", "text": "3 kural" },
+    { "type": "steps", "items": [
+      "Ailece gizli bir kelime belirleyin. Arayan bu kelimeyi söyleyemiyorsa telefonu kapatın.",
+      "Acil para isteyen, \"kimseye söyleme\" diyen, acele ettiren aramayı kapatın. Sonra kendiniz, rehberde kayıtlı numaradan geri arayın.",
+      "Ekranda tanıdık bir numara görmek yetmez; arayan numara taklit edilebilir. Her zaman siz geri arayın."
+    ] },
+    { "type": "h2", "text": "Gizli kelime nasıl seçilir?" },
+    { "type": "steps", "items": [
+      "Sosyal medyada hiç geçmeyen, tahmin edilemeyecek bir kelime seçin (evcil hayvan adı, doğum yeri gibi bilgiler olmasın).",
+      "Kelimeyi yüz yüze konuşarak belirleyin; mesajla, e-postayla ya da sosyal medyada yazmayın.",
+      "Büyüklerinize ve çocuklara da öğretin, ara sıra hatırlatın.",
+      "Arayan kelimeyi bilmiyor ya da konuyu değiştiriyorsa, konuşmayı uzatmadan kapatın."
+    ] },
+    { "type": "prompt", "label": "Ailene gönderebileceğin mesaj", "text": "Biri telefonda benim sesimle arayıp acil para isterse önce gizli kelimemizi sor. Bilmiyorsa kapat ve beni kendi numaramdan geri ara. Hiçbir durumda telefonda para, altın ya da şifre verme." },
+    { "type": "link", "label": "USOM (Ulusal Siber Olaylara Müdahale Merkezi)", "url": "https://www.usom.gov.tr/", "note": "Güncel siber güvenlik uyarıları" },
+    { "type": "tip", "text": "Şüphelendiğin anda 112 Acil Çağrı'yı ara. Para gönderdiysen hemen bankanı da ara ve işlemi bildir." }
+  ]
+}
