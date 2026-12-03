@@ -1,0 +1,30 @@
+{
+  "number": 46,
+  "slug": "gemini-gorevler",
+  "commentWord": "GÖREV",
+  "date": "2026-12-03",
+  "category": "Yapay zekâ",
+  "title": "Gemini Görevler ücretsiz açıldı: Gemini'ye iş yaptır (örnek görev listesi)",
+  "excerpt": "Gemini'nin Görevler (Tasks) özelliği 2 Aralık 2026'da Türkiye dahil yaklaşık 190 ülkede ücretsiz kullanıcılara açıldı. Nasıl açılır, şartlar ve kopyalanabilir örnek görevler.",
+  "blocks": [
+    { "type": "link", "label": "Gemini", "url": "https://gemini.google.com/", "note": "Web, mobil uygulama ya da Mac uygulaması" },
+    { "type": "link", "label": "Google yardım: Gemini'de görevler", "url": "https://support.google.com/gemini/answer/17094507", "note": "Şartlar ve kullanılabilen ülkeler" },
+    { "type": "h2", "text": "Nasıl başlarsın?" },
+    { "type": "steps", "items": [
+      "Gemini'yi web'de (gemini.google.com), mobil uygulamada ya da Mac uygulamasında aç.",
+      "Ana ekranda sohbet yerine görev moduna geç.",
+      "Hedefini ve ne zaman bitmesini istediğini yaz. Düzenli işler için zamanlama ekleyebilirsin."
+    ] },
+    { "type": "h2", "text": "Şartlar" },
+    { "type": "steps", "items": [
+      "18 yaş ve üstü olmak.",
+      "Kişisel Google hesabıyla giriş yapmak (iş/okul hesabıyla şimdilik çalışmıyor).",
+      "Gemini'de geçmişin (History) açık olması.",
+      "AB/AEA, İsviçre, Birleşik Krallık ve Nijerya dışındaki ülkelerde kullanılabiliyor."
+    ] },
+    { "type": "prompt", "label": "Örnek görev 1: fiyat takibi", "text": "İstanbul–Antalya gidiş dönüş uçak biletlerini 20–27 Ocak tarihleri için takip et. Kişi başı fiyat 2.000 TL'nin altına düşerse bana haber ver." },
+    { "type": "prompt", "label": "Örnek görev 2: gelen kutusu", "text": "Gelen kutumdaki son bir haftanın bülten ve kampanya e-postalarını özetle, önemli olan 5 tanesini madde madde listele." },
+    { "type": "prompt", "label": "Örnek görev 3: araştırma dosyası", "text": "Türkiye'de üniversite öğrencilerine açık ücretsiz yapay zekâ eğitimlerini kaynaklarıyla araştır ve sonucu indirilebilir bir tablo olarak hazırla." },
+    { "type": "tip", "text": "Google'ın uyarısı: şifre, kart bilgisi ya da hassas bilgileri görev penceresine yazma. Gerekirse tarayıcının kontrolünü al ve bilgiyi doğrudan web sayfasına gir. Gemini hata yapabilir; hassas işleri zamanlamaya bağlama." }
+  ]
+}

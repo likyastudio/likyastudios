@@ -1,0 +1,21 @@
+{
+  "number": 47,
+  "slug": "edevlet-e-para-hesap",
+  "commentWord": "HESAP",
+  "date": "2026-12-03",
+  "category": "Telefon ve gizlilik",
+  "title": "Adına kayıtlı dijital cüzdan hesapları: e-Devlet'te TCMB sorgulaması",
+  "excerpt": "Merkez Bankası'nın e-Devlet hizmetiyle hangi ödeme ve elektronik para kuruluşlarında hesabın olduğunu tek ekranda gör; mirasçılar için ayrı sorgulama.",
+  "blocks": [
+    { "type": "link", "label": "e-Devlet Kapısı", "url": "https://www.turkiye.gov.tr/", "note": "Arama kutusuna hizmet adını yaz" },
+    { "type": "h2", "text": "Adım adım" },
+    { "type": "steps", "items": [
+      "turkiye.gov.tr'ye T.C. kimlik numaran ve e-Devlet şifrenle (ya da e-imza, mobil imza, internet bankacılığı ile) giriş yap.",
+      "Arama kutusuna \"Ödeme ve Elektronik Para Kuruluşu Hesap Sahipliği Sorgulama\" yaz ve Türkiye Cumhuriyet Merkez Bankası'nın hizmetini aç.",
+      "Sorgulamayı başlat: adına hesap bulunan ödeme ve elektronik para kuruluşları listelenir.",
+      "Tanımadığın bir kuruluş varsa o kuruluşun resmi müşteri hizmetleriyle iletişime geç ve hesabı kapattır.",
+      "Mirasçıysan \"Ödeme ve Elektronik Para Kuruluşu Hesap Sahipliği Sorgulama (Mirasçısı Olduğunuz Kişi Adına)\" ekranından vefat eden yakının adına sorgulama yapabilirsin."
+    ] },
+    { "type": "tip", "text": "Bu ekran hangi kuruluşlarda hesabın olduğunu gösterir. Kuruluşun yetkili olup olmadığını TCMB'nin internet sitesindeki Ödeme Hizmetleri bölümünden kontrol edebilirsin. Şüpheli bir durumda 112'yi ara." }
+  ]
+}
