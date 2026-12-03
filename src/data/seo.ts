@@ -23,7 +23,7 @@ export const seoEntries: Record<string, SeoEntry> = {
       "Antalya'dan işletmenize web sitesi, mobil uygulama, oyun, video prodüksiyon ve yapay zekâ çözümleri. Tasarımdan yayına tek ekip. Hemen teklif alın.",
     ogTitle: "Likya Studios — Websites, Apps, Games & Video",
     ogDescription: "Websites, mobile apps, games, video production and AI solutions for your business, from one team in Antalya.",
-    image: og("likya-studios"),
+    image: og("likya-studios-2"),
   },
   "/isletmeler": {
     title: "İşletmeler İçin Web Sitesi ve QR Menü — Antalya | Likya Studios",
@@ -32,7 +32,7 @@ export const seoEntries: Record<string, SeoEntry> = {
     ogTitle: "Website & QR Menu for Businesses in Antalya — Likya Studios",
     ogDescription:
       "Websites and QR menus for restaurants, cafes and hotels in Antalya. Free setup, monthly care keeps it up to date. Message us on WhatsApp for the price.",
-    image: og("likya-studios"),
+    image: og("likya-studios-2"),
   },
   "/projects": {
     title: "Kendi Ürünlerimiz — Likya Studios",
@@ -91,7 +91,7 @@ export const seoEntries: Record<string, SeoEntry> = {
       "Likya Studios, Antalya'da işletmeler için web sitesi, mobil uygulama, oyun, video ve yapay zekâ çözümleri üreten bağımsız bir dijital stüdyodur.",
     ogDescription:
       "Independent technology studio building apps, games and AI products from Antalya, Türkiye.",
-    image: og("likya-studios"),
+    image: og("likya-studios-2"),
   },
   "/journal": {
     title: "Studio Journal — Likya Studios",
@@ -99,7 +99,7 @@ export const seoEntries: Record<string, SeoEntry> = {
       "Likya Studios’un ürün geliştirme, yapay zekâ, tasarım, mobil uygulamalar ve oyun geliştirme çalışmalarından notlar.",
     ogTitle: "Likya Studios Journal",
     ogDescription: "Stories about products, software, AI, design and what we’re building.",
-    image: og("likya-studios"),
+    image: og("likya-studios-2"),
   },
   "/contact": {
     title: "Teklif Al — Likya Studios | Web Sitesi, Uygulama, Oyun, Video",
@@ -107,7 +107,7 @@ export const seoEntries: Record<string, SeoEntry> = {
       "Web sitesi, mobil uygulama, oyun veya video projeniz için Likya Studios'tan teklif alın. İhtiyacınızı anlatın, size e-posta ile dönelim.",
     ogTitle: "Get a Quote — Likya Studios",
     ogDescription: "Tell us about your website, app, game or video project and get a quote from Likya Studios in Antalya.",
-    image: og("likya-studios"),
+    image: og("likya-studios-2"),
   },
   "/support": {
     title: "Support — Likya Studios",
@@ -115,7 +115,7 @@ export const seoEntries: Record<string, SeoEntry> = {
       "Likya Batak, AstroSync ve Likya Games için Likya Studios destek merkezine ulaşın.",
     ogTitle: "Likya Studios Support",
     ogDescription: "Support for Likya Studios apps and digital products.",
-    image: og("likya-studios"),
+    image: og("likya-studios-2"),
   },
   "/privacy": {
     title: "Gizlilik Politikası — Likya Studios",
@@ -174,7 +174,7 @@ export const seoEntries: Record<string, SeoEntry> = {
       "Likya Studios kısa şirket tanıtımı ve basın iletişimi.",
     ogTitle: "Likya Studios Press Kit",
     ogDescription: "Official brand and product information from Likya Studios.",
-    image: og("likya-studios"),
+    image: og("likya-studios-2"),
   },
   "/brand": {
     title: "Brand — Likya Studios",
@@ -193,7 +193,7 @@ for (const post of journalPosts) {
     description: post.tr.excerpt,
     ogTitle: post.en.title,
     ogDescription: post.en.excerpt,
-    image: og("likya-studios"),
+    image: og("likya-studios-2"),
     type: "article",
   };
 }
@@ -205,13 +205,13 @@ seoEntries["/prompt"] = {
     "Likya Studios Instagram videolarında kullanılan promptlar, araç linkleri ve adımlar. Kopyala, yapıştır, dene.",
   ogTitle: "Likya Studios — Video Prompts & Links",
   ogDescription: "Prompts, tool links and steps from Likya Studios videos. Copy, paste, try.",
-  image: og("likya-studios"),
+  image: og("likya-studios-2"),
 };
 for (const page of promptPages) {
   seoEntries[promptPath(page)] = {
     title: `${page.title} | Likya Studios`,
     description: page.excerpt,
-    image: og("likya-studios"),
+    image: og("likya-studios-2"),
     type: "article",
   };
 }
