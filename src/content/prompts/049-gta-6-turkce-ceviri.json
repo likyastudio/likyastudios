@@ -1,0 +1,25 @@
+{
+  "number": 49,
+  "slug": "gta-6-turkce-ceviri",
+  "commentWord": "GTA",
+  "date": "2026-12-04",
+  "category": "Yapay zekâ",
+  "title": "GTA 6'da Türkçe yok mu? Google Lens ve hazır çeviri promptu",
+  "excerpt": "GTA 6 Türkçe altyazı olmadan çıktı. Ekrandaki İngilizce görev metinlerini Google Lens ya da yapay zekâ ile anında Türkçeye çevirmenin yolu.",
+  "blocks": [
+    { "type": "h2", "text": "Kısa bilgi" },
+    { "type": "p", "text": "GTA 6, 19 Kasım 2026'da PlayStation 5 ve Xbox Series X|S için çıktı. Take-Two'nun açıklamasına göre ilk gün perakende satışı 3,79 milyar dolar (şirket tahmini) ve çıkış öncesi 32,5 milyon kopya. Türkiye'de Standart sürüm 3.999 TL, Ultimate 4.999 TL. PC sürümü henüz duyurulmadı. Seslendirme İngilizce; çıkıştaki altyazı dilleri arasında Türkçe yok." },
+    { "type": "link", "label": "Take-Two resmî duyurusu", "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records", "note": "İngilizce" },
+    { "type": "h2", "text": "Yol 1 · Google Lens ile anında çeviri" },
+    { "type": "steps", "items": [
+      "Telefonda Google uygulamasını ya da Google Lens'i aç.",
+      "\"Çevir\" moduna geç, hedef dil olarak Türkçe'yi seç.",
+      "Kamerayı TV'deki yazıya tut: İngilizce metnin üstünde Türkçesi görünür."
+    ] },
+    { "type": "h2", "text": "Yol 2 · Fotoğrafını çek, bu promptla gönder" },
+    { "type": "p", "text": "Ekranın fotoğrafını Gemini ya da ChatGPT'ye yükle ve şu metni yapıştır:" },
+    { "type": "prompt", "label": "Görev metni çevirisi", "text": "Bu fotoğraf bir oyun ekranı. Ekrandaki İngilizce metni doğal bir Türkçeye çevir. Sonra görev hedefini tek cümlede özetle ve ne yapmam gerektiğini madde madde yaz. Oyun terimlerini (mission, wanted level, safehouse gibi) parantez içinde İngilizcesiyle bırak." },
+    { "type": "prompt", "label": "Diyalog çevirisi", "text": "Bu fotoğraftaki altyazıyı Türkçeye çevir. Argo ve deyimleri birebir değil, Türkçede aynı etkiyi verecek şekilde çevir; konuşanın ses tonunu koru." },
+    { "type": "tip", "text": "Oyun içi hesap bilgini, şifreni ya da PlayStation / Xbox giriş ekranını fotoğraflayıp yapay zekâya gönderme. Türkçe yama vaat eden resmî olmayan dosyaları indirme; konsolda zaten çalışmaz, bilgisayarda zararlı yazılım riski taşır." }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "number": 48,
+  "slug": "telefonun-yil-ozetleri",
+  "commentWord": "ÖZET",
+  "date": "2026-12-04",
+  "category": "Telefon ve gizlilik",
+  "title": "Telefonundaki 4 gizli yıl özeti: Spotify, YouTube, YouTube Music, Haritalar",
+  "excerpt": "Spotify Wrapped, YouTube Recap, YouTube Music Recap ve Google Haritalar Zaman Çizelgesi nerede, nasıl açılır; istemiyorsan konum geçmişini nasıl kapatıp silersin.",
+  "blocks": [
+    { "type": "h2", "text": "1 · Spotify Wrapped" },
+    { "type": "steps", "items": [
+      "Spotify uygulamasını güncelle.",
+      "Ana sayfanın en üstündeki Wrapped alanına dokun ya da aramaya \"2026 Wrapped\" yaz.",
+      "Ücretsiz ve Premium hesaplarda açık. Yeni Audio Twin, dünyanın başka bir yerinde müzik zevki sana benzeyen biriyle seni anonim olarak eşleştiriyor."
+    ] },
+    { "type": "link", "label": "Spotify: 2026 Wrapped", "url": "https://newsroom.spotify.com/2026-wrapped/", "note": "Resmî duyuru" },
+    { "type": "h2", "text": "2 · YouTube Recap" },
+    { "type": "steps", "items": [
+      "YouTube uygulamasını güncelle.",
+      "Alttaki profil fotoğrafına dokun ya da doğrudan youtube.com/recap adresine git.",
+      "En çok izlediğin türler, en çok izlediğin konular ve 6 yıla uzanan bir anı albümü çıkar."
+    ] },
+    { "type": "link", "label": "YouTube Recap", "url": "https://www.youtube.com/recap", "note": "Google hesabınla giriş yap" },
+    { "type": "h2", "text": "3 · YouTube Music Recap" },
+    { "type": "link", "label": "YouTube Music Recap", "url": "https://music.youtube.com/recap", "note": "En çok dinlediğin şarkılar ve sanatçılar" },
+    { "type": "h2", "text": "4 · Google Haritalar Zaman Çizelgesi" },
+    { "type": "steps", "items": [
+      "Google Haritalar'ı aç, sağ üstteki profil fotoğrafına dokun ve \"Zaman çizelgeniz\"i seç.",
+      "Yerler, Şehirler ve Dünya sekmelerinde gittiğin yerleri görürsün. Zaman Çizelgesi varsayılan olarak kapalıdır, yalnızca açtıysan kayıt tutar.",
+      "İstemiyorsan aynı ekranda \"Zaman çizelgesi açık\" yazısına dokun ve \"Kapat ve etkinliği sil\"i seç."
+    ] },
+    { "type": "link", "label": "Google Haritalar yardım: Zaman Çizelgesi", "url": "https://support.google.com/maps/answer/6258979", "note": "Kapatma ve silme adımları" },
+    { "type": "h2", "text": "Bonus · Google Fotoğraflar yıl özeti" },
+    { "type": "p", "text": "Google Fotoğraflar'ın yıl özeti aralık ayında, Fotoğraflar sekmesinin üstündeki anılar şeridine gelir. Yedeklemenin açık ve uygulamanın güncel olması gerekir." },
+    { "type": "link", "label": "Google Fotoğraflar yardım: Yıl özeti", "url": "https://support.google.com/photos/answer/15706520", "note": "Şartlar" },
+    { "type": "tip", "text": "Özetini paylaşmadan önce bak: konum, şehir ya da kişi bilgisi içeren kartları herkese açık paylaşmamak daha güvenli." }
+  ]
+}
