@@ -8,11 +8,12 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1280px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(13% 0.01 70); --color-paper-2: oklch(17.5% 0.014 70); --color-paper-3: oklch(22% 0.016 70);
-  --color-ink: oklch(94% 0.02 85); --color-ink-2: oklch(85% 0.025 80); --color-muted: oklch(74% 0.03 75);
-  --color-rule: oklch(96% 0.01 80 / 0.14);
-  --color-accent: oklch(80% 0.13 78); --color-accent-ink: oklch(16% 0.02 70); --color-focus: oklch(86% 0.12 85);
-  --font-display: "Boska", "Iowan Old Style", Georgia, serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
-  --radius-card: 28px; --radius-well: 16px; --display-weight: 500; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 50px 90px -30px oklch(6% 0.01 70 / 0.55);
-  --tracking-display: -0.02em;
+  --color-paper: oklch(97.6% 0.012 85); --color-paper-2: oklch(99.2% 0.005 85); --color-paper-3: oklch(93.5% 0.018 82);
+  --color-ink: oklch(21% 0.02 55); --color-ink-2: oklch(36% 0.022 55); --color-muted: oklch(47% 0.02 60);
+  --color-rule: oklch(21% 0.02 55 / 0.14);
+  --color-accent: oklch(50% 0.15 42); --color-accent-ink: oklch(97.6% 0.012 85); --color-focus: oklch(52% 0.16 45);
+  --color-marker: oklch(88% 0.15 90); --color-terra: oklch(50% 0.15 42); --color-night: oklch(19% 0.025 260); --color-night-ink: oklch(96% 0.015 85); --color-night-ink-2: oklch(85% 0.02 85); --color-night-rule: oklch(96% 0.015 85 / 0.35); --color-shade: oklch(25% 0.04 55 / 0.5); --color-notepaper: oklch(98.5% 0.02 95);
+  --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --radius-card: 22px; --radius-well: 14px; --display-weight: 800; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 1px 0 oklch(21% 0.02 55 / 0.06), 0 18px 40px -24px oklch(30% 0.04 55 / 0.35);
+  --tracking-display: -0.03em;
 }

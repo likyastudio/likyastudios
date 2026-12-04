@@ -9,7 +9,7 @@ import {App} from './App';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Theme theme={themes.likya} mode="dark">
+    <Theme theme={themes.likya} mode="light">
       <App />
     </Theme>
   </StrictMode>,
