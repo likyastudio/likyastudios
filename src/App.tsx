@@ -122,7 +122,7 @@ function Evening() {
 }
 
 const STEPS = [
-  {n: '1', head: 'Menünüzü gönderin', body: 'Fotoğraf, PDF ya da Excel; WhatsApp’tan yollayın.'},
+  {n: '1', head: 'Menünüzü gönderin', body: 'Türkiye’nin neresinde olursanız olun; fotoğraf, PDF ya da Excel’i WhatsApp’tan yollayın.'},
   {n: '2', head: 'Biz kurarız', body: 'Kategoriler, çeviriler, logonuz ve baskıya hazır QR dosyası.'},
   {n: '3', head: 'Siz onaylarsınız', body: 'Yayına alırız; fiyatı ve bitenleri sonra siz değiştirirsiniz.'},
 ];
@@ -248,7 +248,7 @@ function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <img src="/brand/logo-192.png" alt="Likya Studios logosu" width="64" height="64" loading="lazy" />
-          <p>Likya Menü, Antalya’daki Likya Studios’un ürünüdür.</p>
+          <p>Likya Menü, Likya Studios’un ürünüdür. Türkiye’nin her yerindeki işletmelere kurulum yapıyoruz.</p>
         </div>
         <ul className="footer__links">
           <li><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp: +90 545 776 05 57</a></li>

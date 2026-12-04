@@ -1,6 +1,6 @@
 # Likya Menü (likya.studio)
 
-Antalya'daki restoran, meyhane, kafe ve oteller için QR menü ürününün tanıtım sitesi. Likya Studios'un ürünüdür.
+Türkiye'nin her yerindeki restoran, meyhane, kafe ve oteller için QR menü ürününün tanıtım sitesi. Likya Studios'un ürünüdür.
 
 - **Çatı:** Vite + React 19
 - **Bileşenler:** [Astryx](https://github.com/meta/astryx) (MIT). Düğmeler, dil seçici, anahtarlar ve sık sorulanlar Astryx'ten gelir. Tema `src/themes/likya/` klasöründedir (altın-siyah Likya teması). Temayı değiştirdikten sonra şunu çalıştırın: `npx astryx theme build src/themes/likya/likyaTheme.ts`
@@ -35,5 +35,5 @@ Bu daldaki her `git push`, siteyi kendiliğinden yeniden yayınlar.
 ## Yayından önce doldurulacaklar
 
 - Sayfadaki özellikler (çok dil, alerjen, biten ürünü gizleme, panel) Likya Menü'nün sunacağı hizmet olarak yazıldı. Hepsinin gerçekten sunulduğunu doğrulayın.
-- Hero'daki "Kaleiçi Meyhanesi" menüsü örnektir; isimler ve fiyatlar temsilîdir.
+- Hero'daki "Liman Meyhanesi" menüsü örnektir; isimler ve fiyatlar temsilîdir.
 - Fotoğraf yer tutucudur. Kendi müşteri fotoğraflarınız geldiğinde `public/photos/terrace-sunset.webp` dosyasını değiştirin ve alt bilgideki kaynak satırını güncelleyin.

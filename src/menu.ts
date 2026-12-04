@@ -19,10 +19,10 @@ export type Dish = {
 };
 
 export const UI: Record<Lang, {section: string; soldOut: string; allergens: string; venue: string}> = {
-  tr: {section: 'Mezeler ve deniz', soldOut: 'Bugün bitti', allergens: 'Alerjen', venue: 'Kaleiçi Meyhanesi'},
-  en: {section: 'Meze and seafood', soldOut: 'Sold out today', allergens: 'Allergens', venue: 'Kaleiçi Meyhanesi'},
-  ru: {section: 'Мезе и морепродукты', soldOut: 'Сегодня закончилось', allergens: 'Аллергены', venue: 'Kaleiçi Meyhanesi'},
-  de: {section: 'Meze und Meeresfrüchte', soldOut: 'Heute ausverkauft', allergens: 'Allergene', venue: 'Kaleiçi Meyhanesi'},
+  tr: {section: 'Mezeler ve deniz', soldOut: 'Bugün bitti', allergens: 'Alerjen', venue: 'Liman Meyhanesi'},
+  en: {section: 'Meze and seafood', soldOut: 'Sold out today', allergens: 'Allergens', venue: 'Liman Meyhanesi'},
+  ru: {section: 'Мезе и морепродукты', soldOut: 'Сегодня закончилось', allergens: 'Аллергены', venue: 'Liman Meyhanesi'},
+  de: {section: 'Meze und Meeresfrüchte', soldOut: 'Heute ausverkauft', allergens: 'Allergene', venue: 'Liman Meyhanesi'},
 };
 
 export const DISHES: Dish[] = [
@@ -63,15 +63,15 @@ export const DISHES: Dish[] = [
     allergens: {tr: 'Yumuşakça, gluten, kuruyemiş', en: 'Molluscs, gluten, nuts', ru: 'Моллюски, глютен, орехи', de: 'Weichtiere, Gluten, Nüsse'},
   },
   {
-    id: 'piyaz',
-    name: {tr: 'Antalya piyazı', en: 'Antalya bean salad', ru: 'Салат пияз по-анталийски', de: 'Bohnensalat nach Antalya-Art'},
+    id: 'humus',
+    name: {tr: 'Humus', en: 'Hummus', ru: 'Хумус', de: 'Hummus'},
     note: {
-      tr: 'Tahinli sos, haşlanmış yumurta',
-      en: 'Tahini dressing, boiled egg',
-      ru: 'Соус тахини, варёное яйцо',
-      de: 'Tahini-Dressing, gekochtes Ei',
+      tr: 'Nohut, tahin, limon, zeytinyağı',
+      en: 'Chickpeas, tahini, lemon, olive oil',
+      ru: 'Нут, тахини, лимон, оливковое масло',
+      de: 'Kichererbsen, Tahini, Zitrone, Olivenöl',
     },
-    price: 220,
-    allergens: {tr: 'Susam, yumurta', en: 'Sesame, egg', ru: 'Кунжут, яйцо', de: 'Sesam, Ei'},
+    price: 200,
+    allergens: {tr: 'Susam', en: 'Sesame', ru: 'Кунжут', de: 'Sesam'},
   },
 ];
