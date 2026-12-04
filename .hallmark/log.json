@@ -1,0 +1,34 @@
+[
+ {
+  "shape": "Stage hero over log, steps, table, index",
+  "theme": "brand (Likya, after Kiln)",
+  "axes": "dark/high-contrast-serif/warm",
+  "hero": "Stage",
+  "nav": "edge-aligned wordmark and one action",
+  "footer": "mast",
+  "imagery": "product built + 1 library photo",
+  "photos": [
+   "Restaurant_Näsinneula"
+  ],
+  "entry": "none",
+  "fingerprint": "likya-menu-v1",
+  "sections": [
+   "hero",
+   "evening log",
+   "setup",
+   "features table",
+   "venues",
+   "faq",
+   "close"
+  ],
+  "signature": "guest phone menu driven by the owner panel",
+  "waived": [
+   "26b",
+   "39b",
+   "46a"
+  ],
+  "prompt": "likya.studio QR menu site like menuongo.com",
+  "date": "2026-12-04",
+  "mode": "build"
+ }
+]
