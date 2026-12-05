@@ -1,12 +1,61 @@
-import {useState, type FormEvent} from 'react';
-import {ALLERGENS, MENU_LANGS, TAGS, formatPrice, parsePrice, pick, type Category, type FullMenu, type Item, type Localized, type MenuLang} from '../shared/menu-model';
+import {useRef, useState, type FormEvent} from 'react';
+import {ALLERGENS, MENU_LANGS, TAGS, formatPrice, imageUrl, parsePrice, pick, type Category, type FullMenu, type Item, type Localized, type MenuLang} from '../shared/menu-model';
 import {api} from './api';
+import {dishImages} from './images';
 import {ErrorNote, Field, errText} from './PanelApp';
 
 type Props = {menu: FullMenu; reload: () => Promise<void>; toast: (t: string) => void};
 
 const langName = (code: MenuLang) => MENU_LANGS.find((l) => l.code === code)?.name ?? code;
 const missing = (text: Localized, langs: MenuLang[]) => langs.filter((l) => !text[l]?.trim());
+
+/** Dish photo: uploaded and saved at once, separately from the rest of the form. */
+function PhotoField({item, onChanged}: {item: Item; onChanged: () => Promise<void>}) {
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  async function act(fn: () => Promise<unknown>) {
+    setBusy(true);
+    setError(null);
+    try {
+      await fn();
+      await onChanged();
+    } catch (e) {
+      setError(errText(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <fieldset className="p-field" style={{border: 0, padding: 0, margin: 0}}>
+      <legend>Fotoğraf</legend>
+      <ErrorNote error={error} />
+      <div className="p-row">
+        {item.photo && <img className="p-photo" src={imageUrl(item.photo, true)} alt="" />}
+        <input
+          ref={input}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            e.target.value = '';
+            if (f) void act(async () => api('PUT', `items/${item.id}/photo`, await dishImages(f)));
+          }}
+        />
+        <button type="button" className="p-btn is-ghost is-small" disabled={busy} onClick={() => input.current?.click()}>
+          {busy ? 'Yükleniyor…' : item.photo ? '📷 Fotoğrafı değiştir' : '📷 Fotoğraf ekle'}
+        </button>
+        {item.photo && (
+          <button type="button" className="p-btn is-ghost is-small" disabled={busy} onClick={() => confirm('Fotoğraf kaldırılsın mı?') && void act(() => api('DELETE', `items/${item.id}/photo`))}>
+            Kaldır
+          </button>
+        )}
+      </div>
+      <span className="p-hint">Gün ışığında, tabağı ortalayarak çekin. Menüde küçük kare görünür, dokununca büyür. Hemen kaydedilir.</span>
+    </fieldset>
+  );
+}
 
 function ItemForm({
   item,
@@ -16,6 +65,7 @@ function ItemForm({
   onSave,
   onCancel,
   onDelete,
+  onPhoto,
 }: {
   item?: Item;
   categories: Category[];
@@ -24,6 +74,7 @@ function ItemForm({
   onSave: (data: Record<string, unknown>) => Promise<void>;
   onCancel: () => void;
   onDelete?: () => Promise<void>;
+  onPhoto?: () => Promise<void>;
 }) {
   const [name, setName] = useState(item?.name[lang] ?? '');
   const [desc, setDesc] = useState(item?.description[lang] ?? '');
@@ -74,6 +125,7 @@ function ItemForm({
       <Field label={`Kısa açıklama (${langName(lang)})`} hint={lang !== fallback && item ? `${langName(fallback)}: ${pick(item.description, fallback, fallback) || '—'}` : 'İçerik, porsiyon ya da pişirme şekli.'}>
         <textarea value={desc} onChange={(e) => setDesc(e.target.value)} maxLength={400} />
       </Field>
+      {item && onPhoto ? <PhotoField item={item} onChanged={onPhoto} /> : <p className="p-hint">Fotoğrafı, ürünü kaydettikten sonra “Düzenle”den ekleyebilirsiniz.</p>}
       <fieldset className="p-field" style={{border: 0, padding: 0, margin: 0}}>
         <legend>Alerjenler</legend>
         <div className="p-row">
@@ -225,6 +277,7 @@ function CategoryBlock({
             return (
               <li key={it.id} className="p-item">
                 <div className="p-item__line">
+                  {it.photo && <img className="p-photo is-tiny" src={imageUrl(it.photo, true)} alt="" />}
                   <span className={'p-item__name' + (it.soldOut ? ' is-out' : '')}>
                     {it.name[lang] || <em className="p-muted">{pick(it.name, fallback, fallback)}</em>}
                   </span>
@@ -266,6 +319,10 @@ function CategoryBlock({
                     onDelete={async () => {
                       await run(() => api('DELETE', `items/${it.id}`), 'Ürün silindi');
                       setEditing(null);
+                    }}
+                    onPhoto={async () => {
+                      await reload();
+                      toast('Fotoğraf güncellendi');
                     }}
                   />
                 )}

@@ -292,7 +292,19 @@ function Dashboard({user, venues, reloadMe}: {user: User; venues: Venue[]; reloa
           />
         )}
         {tab === 'qr' && menu && <QrView venue={menu.venue} />}
-        {tab === 'admin' && user.role === 'admin' && <AdminView venues={venues} reloadMe={reloadMe} toast={toast.show} />}
+        {tab === 'admin' && user.role === 'admin' && (
+          <AdminView
+            venues={venues}
+            reloadMe={reloadMe}
+            toast={toast.show}
+            open={(id, t) => {
+              setVenueId(id);
+              localStorage.setItem('lm_venue', id);
+              setTab(t);
+              window.scrollTo(0, 0);
+            }}
+          />
+        )}
         {tab === 'account' && <PasswordCard />}
       </main>
       {toast.node}

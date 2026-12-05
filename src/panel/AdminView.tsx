@@ -95,7 +95,53 @@ function VenueUsers({venue, toast}: {venue: Venue; toast: (t: string) => void}) 
   );
 }
 
-export function AdminView({venues, reloadMe, toast}: {venues: Venue[]; reloadMe: () => Promise<void>; toast: (t: string) => void}) {
+type Overview = {id: string; items: number; photos: number; noPrice: number; gaps: number; owners: number; pending: number};
+
+/** What is still missing before a venue's menu can go on the tables. */
+function Checklist({v, o}: {v: Venue; o?: Overview}) {
+  if (!o) return null;
+  const steps: [boolean, string][] = [
+    [o.items > 0, o.items > 0 ? `Menü girildi (${o.items} ürün, ${o.photos} fotoğraflı)` : 'Menü boş: “Kağıt menüden aktar” ile başlayın'],
+    [o.items > 0 && o.noPrice === 0, o.noPrice ? `${o.noPrice} üründe fiyat yok` : 'Fiyatlar tamam'],
+    ...(v.langs.length > 1 ? ([[o.items > 0 && o.gaps === 0, o.gaps ? `${o.gaps} eksik çeviri` : 'Çeviriler tamam']] as [boolean, string][]) : []),
+    [!!(v.logo || v.info.phone || v.info.whatsapp), v.logo ? 'Logo yüklendi' : v.info.phone || v.info.whatsapp ? 'İletişim bilgisi var (logo yok)' : 'Logo ve iletişim bilgisi yok'],
+    [o.owners > 0, o.owners ? 'Sahip hesabı aktif' : o.pending ? 'Sahip daveti gönderildi, kurulum bekliyor' : 'Sahip hesabı yok'],
+    [v.published, v.published ? 'Yayında' : 'Yayında değil'],
+  ];
+  const done = steps.filter(([ok]) => ok).length;
+  return (
+    <div style={{display: 'grid', gap: 4}}>
+      <span className="p-hint">
+        Hazırlık: {done}/{steps.length}
+      </span>
+      <ul className="p-checklist">
+        {steps.map(([ok, label]) => (
+          <li key={label} className={ok ? 'is-done' : ''}>
+            <span aria-hidden="true">{ok ? '✓' : '○'}</span> {label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function AdminView({
+  venues,
+  reloadMe,
+  toast,
+  open,
+}: {
+  venues: Venue[];
+  reloadMe: () => Promise<void>;
+  toast: (t: string) => void;
+  open: (venueId: string, tab: 'menu' | 'scan' | 'info' | 'qr') => void;
+}) {
+  const [overview, setOverview] = useState<Overview[]>([]);
+  useEffect(() => {
+    api<Overview[]>('GET', 'admin/overview')
+      .then(setOverview)
+      .catch(() => undefined);
+  }, [venues]);
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
   const [slugTouched, setSlugTouched] = useState(false);
@@ -172,7 +218,42 @@ export function AdminView({venues, reloadMe, toast}: {venues: Venue[]; reloadMe:
             <span className="p-muted">/m/{v.slug}</span>
             <span className="p-badge">{v.langs.map((l) => l.toUpperCase()).join(' · ')}</span>
           </div>
+          <Checklist v={v} o={overview.find((o) => o.id === v.id)} />
+          <div className="p-row">
+            <button className="p-btn is-small" onClick={() => open(v.id, 'menu')}>
+              Menüyü düzenle
+            </button>
+            <button className="p-btn is-ghost is-small" onClick={() => open(v.id, 'scan')}>
+              Kağıt menüden aktar
+            </button>
+            <button className="p-btn is-ghost is-small" onClick={() => open(v.id, 'qr')}>
+              QR / masa kartı
+            </button>
+            <a className="p-btn is-ghost is-small" href={`/m/${v.slug}`} target="_blank" rel="noopener">
+              Menüyü aç ↗
+            </a>
+          </div>
           <VenueUsers venue={v} toast={toast} />
+          <details>
+            <summary className="p-hint" style={{cursor: 'pointer'}}>İşletmeyi sil</summary>
+            <p className="p-hint">Menü, fotoğraflar ve sahip hesapları kalıcı olarak silinir; basılı QR kodlar çalışmaz. Bu işlem geri alınamaz.</p>
+            <button
+              className="p-btn is-danger is-small"
+              onClick={async () => {
+                const typed = prompt(`Silmek için işletmenin adresini yazın: ${v.slug}`);
+                if (typed === null) return;
+                try {
+                  await api('DELETE', `admin/venues/${v.id}`, {confirm: typed.trim()});
+                  await reloadMe();
+                  toast('İşletme silindi');
+                } catch (err) {
+                  setError(errText(err));
+                }
+              }}
+            >
+              “{v.name}” işletmesini sil
+            </button>
+          </details>
         </section>
       ))}
 

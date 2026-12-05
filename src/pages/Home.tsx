@@ -364,13 +364,13 @@ function Venues() {
 
 const FEATURE_GROUPS = {
   tr: [
-    {title: 'Menünüz', items: ['Fotoğraflı ürünler ve açıklamalar', 'Logonuz ve renkleriniz', 'Sınırsız ürün ve kategori', 'Günün ürünü ve öne çıkanlar']},
+    {title: 'Menünüz', items: ['Fotoğraflı ürünler ve açıklamalar', 'Mekânınıza uygun hazır temalar, logonuz ve renkleriniz', 'Sınırsız ürün ve kategori', 'Günün ürünü ve öne çıkanlar']},
     {title: 'Gününüz', items: ['Fiyat ve ürün güncellemesi', 'Biten ürünü tek dokunuşla gizleme', 'İsterseniz değişikliği WhatsApp’tan biz yaparız', 'Baskıya hazır QR kod dosyaları']},
     {title: 'Misafirleriniz', items: ['Birden çok dil', 'Alerjen, içerik ve diyet etiketleri', 'Wi-Fi, telefon, Instagram ve yol tarifi', 'Uygulama ve üyelik yok']},
     {title: 'İşletmeniz', items: ['Masa, şube ve nokta başına ayrı QR', 'Google Haritalar’da menü linki', 'Tek adres; kod hiç değişmez', 'Komisyon yok, POS değişmez']},
   ],
   en: [
-    {title: 'Your menu', items: ['Dishes with photos and descriptions', 'Your logo and colours', 'Unlimited dishes and categories', 'Dish of the day and highlights']},
+    {title: 'Your menu', items: ['Dishes with photos and descriptions', 'Ready-made themes to match your venue, with your logo and colours', 'Unlimited dishes and categories', 'Dish of the day and highlights']},
     {title: 'Your day', items: ['Price and dish updates', 'Hide sold-out dishes with one tap', 'Or send changes on WhatsApp and we make them', 'Print-ready QR code files']},
     {title: 'Your guests', items: ['Several languages', 'Allergen, ingredient and diet labels', 'Wi-Fi, phone, Instagram and directions', 'No app, no sign-up']},
     {title: 'Your business', items: ['A separate QR per table, branch or outlet', 'Menu link on Google Maps', 'One address; the code never changes', 'No commission, keep your POS']},
@@ -520,6 +520,11 @@ function Bill() {
             <li><span>{l('Baskıya hazır QR dosyası', 'Print-ready QR file')}</span><span>✓</span></li>
             <li><span>{l('Panel ve WhatsApp desteği', 'Panel and WhatsApp support')}</span><span>✓</span></li>
             <li><span>{l('Komisyon', 'Commission')}</span><span>₺0</span></li>
+            <li><span>{l('Hazır menü temaları', 'Ready-made menu themes')}</span><span>✓</span></li>
+          </ul>
+          <p className="receipt__sub">{l('İsteğe bağlı', 'Optional')}</p>
+          <ul>
+            <li><span>{l('Mekânınıza özel menü tasarımı', 'A menu design made for your venue')}</span><span>{l('ayrıca fiyatlandırılır', 'quoted separately')}</span></li>
           </ul>
           <p className="receipt__foot">{l('Afiyet olsun.', 'Enjoy your meal.')}</p>
         </div>

@@ -1,10 +1,12 @@
 // Panel API for Likya Menü. Every route below /api is handled here.
 import {
+  ACCENT_RE,
   ALLERGENS,
   RESERVED_SLUGS,
   SLUG_RE,
   TAGS,
   isLang,
+  isTheme,
   type Localized,
   type MenuLang,
   type VenueInfo,
@@ -92,6 +94,37 @@ const info = (v: unknown): VenueInfo => {
   };
   return Object.fromEntries(Object.entries(out).filter(([, x]) => (typeof x === 'string' ? x : Object.keys(x as object).length))) as VenueInfo;
 };
+
+// ---------- images (logo, dish photos) ----------
+
+const IMAGE_TYPES: [string, (b: Uint8Array) => boolean][] = [
+  ['image/webp', (b) => b.length > 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50],
+  ['image/jpeg', (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff],
+  ['image/png', (b) => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47],
+];
+
+/** A browser-resized image sent as a data URL; the bytes, not the claimed type, decide what it is. */
+function imageData(v: unknown, maxBytes: number, field: string): {mime: string; bytes: ArrayBuffer} {
+  const m = typeof v === 'string' ? /^data:image\/[a-z+]+;base64,([A-Za-z0-9+/]+={0,2})$/.exec(v) : null;
+  if (!m) fail(400, `${field} okunamadı.`);
+  let bin = '';
+  try {
+    bin = atob(m![1]);
+  } catch {
+    fail(400, `${field} okunamadı.`);
+  }
+  if (bin.length > maxBytes) fail(413, `${field} çok büyük.`);
+  const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+  const type = IMAGE_TYPES.find(([, test]) => test(bytes));
+  if (!type) fail(400, `${field} JPEG, PNG ya da WebP olmalı.`);
+  return {mime: type![0], bytes: bytes.buffer};
+}
+
+/** Deletes the venue's images that neither its logo nor any of its dishes use any more. */
+const dropUnusedImages = (env: Env, venueId: string) =>
+  env.DB.prepare(
+    'DELETE FROM images WHERE venue_id = ?1 AND id NOT IN (SELECT photo FROM items WHERE venue_id = ?1 AND photo IS NOT NULL) AND id IS NOT (SELECT logo FROM venues WHERE id = ?1) AND id IS NOT (SELECT cover FROM venues WHERE id = ?1)',
+  ).bind(venueId);
 
 // ---------- access checks ----------
 
@@ -239,8 +272,19 @@ const routes: [string, string, Handler][] = [
       if (!l.includes(def as MenuLang)) fail(400, 'Ana dil, seçili diller arasında olmalı.');
       const inf = b.info !== undefined ? info(b.info) : v.info;
       const published = b.published !== undefined ? !!b.published : v.published;
-      await c.env.DB.prepare('UPDATE venues SET name = ?, langs = ?, default_lang = ?, info = ?, published = ?, updated_at = ? WHERE id = ?')
-        .bind(name, JSON.stringify(l), def, JSON.stringify(inf), published ? 1 : 0, now(), v.id)
+      let accent = v.accent;
+      if (b.accent !== undefined) {
+        const a = typeof b.accent === 'string' ? b.accent.trim().toLowerCase() : '';
+        if (a && !ACCENT_RE.test(a)) fail(400, 'Renk #RRGGBB biçiminde olmalı.');
+        accent = a || null;
+      }
+      let theme = v.theme;
+      if (b.theme !== undefined) {
+        if (b.theme !== null && !isTheme(b.theme)) fail(400, 'Tema geçersiz.');
+        theme = b.theme === 'klasik' ? null : (b.theme as typeof theme);
+      }
+      await c.env.DB.prepare('UPDATE venues SET name = ?, langs = ?, default_lang = ?, info = ?, published = ?, accent = ?, theme = ?, updated_at = ? WHERE id = ?')
+        .bind(name, JSON.stringify(l), def, JSON.stringify(inf), published ? 1 : 0, accent, theme, now(), v.id)
         .run();
       return json(await venueBy(c.env, 'id', v.id));
     },
@@ -291,6 +335,7 @@ const routes: [string, string, Handler][] = [
       await c.env.DB.batch([
         c.env.DB.prepare('DELETE FROM items WHERE category_id = ?').bind(c.params[0]),
         c.env.DB.prepare('DELETE FROM categories WHERE id = ?').bind(c.params[0]),
+        dropUnusedImages(c.env, venueId),
         touch(c.env, venueId),
       ]);
       return json({ok: true});
@@ -367,8 +412,86 @@ const routes: [string, string, Handler][] = [
     'items/:id',
     async (c) => {
       const venueId = await venueOf(c, 'items', c.params[0]);
-      await c.env.DB.batch([c.env.DB.prepare('DELETE FROM items WHERE id = ?').bind(c.params[0]), touch(c.env, venueId)]);
+      await c.env.DB.batch([c.env.DB.prepare('DELETE FROM items WHERE id = ?').bind(c.params[0]), dropUnusedImages(c.env, venueId), touch(c.env, venueId)]);
       return json({ok: true});
+    },
+  ],
+  [
+    'PUT',
+    'items/:id/photo',
+    async (c) => {
+      const venueId = await venueOf(c, 'items', c.params[0]);
+      const full = imageData(c.body.image, 450_000, 'Fotoğraf');
+      const thumb = imageData(c.body.thumb, 60_000, 'Küçük fotoğraf');
+      const id = newId();
+      await c.env.DB.batch([
+        c.env.DB.prepare('INSERT INTO images (id, venue_id, mime, bytes, thumb, created_at) VALUES (?, ?, ?, ?, ?, ?)').bind(id, venueId, full.mime, full.bytes, thumb.bytes, now()),
+        c.env.DB.prepare('UPDATE items SET photo = ?, updated_at = ? WHERE id = ?').bind(id, now(), c.params[0]),
+        dropUnusedImages(c.env, venueId),
+        touch(c.env, venueId),
+      ]);
+      return json({photo: id});
+    },
+  ],
+  [
+    'DELETE',
+    'items/:id/photo',
+    async (c) => {
+      const venueId = await venueOf(c, 'items', c.params[0]);
+      await c.env.DB.batch([
+        c.env.DB.prepare('UPDATE items SET photo = NULL, updated_at = ? WHERE id = ?').bind(now(), c.params[0]),
+        dropUnusedImages(c.env, venueId),
+        touch(c.env, venueId),
+      ]);
+      return json({ok: true});
+    },
+  ],
+  [
+    'PUT',
+    'venues/:id/cover',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const img = imageData(c.body.image, 450_000, 'Kapak fotoğrafı');
+      const id = newId();
+      await c.env.DB.batch([
+        c.env.DB.prepare('INSERT INTO images (id, venue_id, mime, bytes, created_at) VALUES (?, ?, ?, ?, ?)').bind(id, v.id, img.mime, img.bytes, now()),
+        c.env.DB.prepare('UPDATE venues SET cover = ?, updated_at = ? WHERE id = ?').bind(id, now(), v.id),
+        dropUnusedImages(c.env, v.id),
+      ]);
+      return json(await venueBy(c.env, 'id', v.id));
+    },
+  ],
+  [
+    'DELETE',
+    'venues/:id/cover',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      await c.env.DB.batch([c.env.DB.prepare('UPDATE venues SET cover = NULL, updated_at = ? WHERE id = ?').bind(now(), v.id), dropUnusedImages(c.env, v.id)]);
+      return json(await venueBy(c.env, 'id', v.id));
+    },
+  ],
+  [
+    'PUT',
+    'venues/:id/logo',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const img = imageData(c.body.image, 300_000, 'Logo');
+      const id = newId();
+      await c.env.DB.batch([
+        c.env.DB.prepare('INSERT INTO images (id, venue_id, mime, bytes, created_at) VALUES (?, ?, ?, ?, ?)').bind(id, v.id, img.mime, img.bytes, now()),
+        c.env.DB.prepare('UPDATE venues SET logo = ?, updated_at = ? WHERE id = ?').bind(id, now(), v.id),
+        dropUnusedImages(c.env, v.id),
+      ]);
+      return json(await venueBy(c.env, 'id', v.id));
+    },
+  ],
+  [
+    'DELETE',
+    'venues/:id/logo',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      await c.env.DB.batch([c.env.DB.prepare('UPDATE venues SET logo = NULL, updated_at = ? WHERE id = ?').bind(now(), v.id), dropUnusedImages(c.env, v.id)]);
+      return json(await venueBy(c.env, 'id', v.id));
     },
   ],
   [
@@ -571,6 +694,7 @@ const routes: [string, string, Handler][] = [
           "INSERT INTO items (id, venue_id, category_id, sort, name, description, price_cents, updated_at) SELECT json_extract(value, '$.id'), ?2, json_extract(value, '$.cat'), json_extract(value, '$.sort'), json_extract(value, '$.name'), json_extract(value, '$.description'), json_extract(value, '$.price'), ?3 FROM json_each(?1)",
         ).bind(JSON.stringify(newItems), v.id, now()),
       );
+      if (mode === 'replace') stmts.push(dropUnusedImages(c.env, v.id));
       stmts.push(touch(c.env, v.id));
       // A single batch is one transaction, so "replace" never leaves a half-empty menu.
       await c.env.DB.batch(stmts);
@@ -594,6 +718,45 @@ const routes: [string, string, Handler][] = [
         .bind(id, slug, name, JSON.stringify(l), l[0], now(), now())
         .run();
       return json(await venueBy(c.env, 'id', id), 201);
+    },
+  ],
+  [
+    'GET',
+    'admin/overview',
+    async (c) => {
+      needAdmin(c);
+      // One query for the whole list: how far each venue is from ready.
+      const rows = await c.env.DB.prepare(
+        `SELECT v.id,
+          (SELECT COUNT(*) FROM items i WHERE i.venue_id = v.id) AS items,
+          (SELECT COUNT(*) FROM items i WHERE i.venue_id = v.id AND i.photo IS NOT NULL) AS photos,
+          (SELECT COUNT(*) FROM items i WHERE i.venue_id = v.id AND i.price_cents IS NULL) AS noPrice,
+          (SELECT COUNT(*) FROM items i, json_each(v.langs) l WHERE i.venue_id = v.id AND COALESCE(json_extract(i.name, '$.' || l.value), '') = '') AS gaps,
+          (SELECT COUNT(*) FROM users u WHERE u.venue_id = v.id AND u.pass_hash IS NOT NULL) AS owners,
+          (SELECT COUNT(*) FROM users u WHERE u.venue_id = v.id AND u.pass_hash IS NULL) AS pending
+        FROM venues v`,
+      ).all();
+      return json(rows.results);
+    },
+  ],
+  [
+    'DELETE',
+    'admin/venues/:id',
+    async (c) => {
+      needAdmin(c);
+      const v = (await venueBy(c.env, 'id', c.params[0])) ?? fail(404, 'İşletme bulunamadı.');
+      if (c.body.confirm !== v.slug) fail(400, 'Silmek için işletmenin adresini aynen yazın.');
+      const owners = "SELECT id FROM users WHERE venue_id = ?1 AND role = 'owner'";
+      await c.env.DB.batch([
+        c.env.DB.prepare(`DELETE FROM sessions WHERE user_id IN (${owners})`).bind(v.id),
+        c.env.DB.prepare("DELETE FROM users WHERE venue_id = ?1 AND role = 'owner'").bind(v.id),
+        c.env.DB.prepare('DELETE FROM images WHERE venue_id = ?').bind(v.id),
+        c.env.DB.prepare('DELETE FROM items WHERE venue_id = ?').bind(v.id),
+        c.env.DB.prepare('DELETE FROM categories WHERE venue_id = ?').bind(v.id),
+        c.env.DB.prepare('DELETE FROM ai_venue_daily WHERE venue_id = ?').bind(v.id),
+        c.env.DB.prepare('DELETE FROM venues WHERE id = ?').bind(v.id),
+      ]);
+      return json({ok: true});
     },
   ],
   [
@@ -678,7 +841,8 @@ export const onRequest: PagesFunction<Env> = async ({request, env}) => {
       let body: Record<string, unknown> = {};
       if (method !== 'GET') {
         const text = await request.text();
-        if (text.length > (path.endsWith('/scan') ? 10_500_000 : 200_000)) fail(413, 'İstek çok büyük.');
+        const limit = path.endsWith('/scan') ? 10_500_000 : /\/(photo|logo|cover)$/.test(path) ? 800_000 : 200_000;
+        if (text.length > limit) fail(413, 'İstek çok büyük.');
         try {
           body = text ? JSON.parse(text) : {};
         } catch {

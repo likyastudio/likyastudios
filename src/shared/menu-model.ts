@@ -68,7 +68,44 @@ export type VenueInfo = {
   note?: Localized;
 };
 
-export type Venue = {id: string; slug: string; name: string; langs: MenuLang[]; defaultLang: MenuLang; info: VenueInfo; published: boolean; updatedAt: number};
+export type Venue = {
+  id: string;
+  slug: string;
+  name: string;
+  langs: MenuLang[];
+  defaultLang: MenuLang;
+  info: VenueInfo;
+  published: boolean;
+  updatedAt: number;
+  /** Image id of the venue logo, served at /img/<id>. */
+  logo: string | null;
+  /** Brand colour as #rrggbb. */
+  accent: string | null;
+  /** Built-in look of the guest menu; null means "klasik". */
+  theme: ThemeId | null;
+  /** Image id of the wide cover photo shown at the top of the menu. */
+  cover: string | null;
+};
+
+/**
+ * Built-in guest menu themes. Each is a set of CSS variables plus a layout for the dish list,
+ * so every theme keeps translations, sold-out hiding, allergens and the no-JavaScript fast page.
+ */
+export const THEMES = [
+  {id: 'klasik', name: 'Klasik', hint: 'Krem zemin, sade liste. Her mekâna uyar.', layout: 'list', dark: false},
+  {id: 'ege', name: 'Ege', hint: 'Beyaz ve lacivert, deniz şeridi. Balıkçı, rakı-balık, otel, havuz barı.', layout: 'cards', dark: false},
+  {id: 'meyhane', name: 'Meyhane', hint: 'Eski kâğıt, lacivert yazı, noktalı fiyat çizgisi. Meyhane, lokanta.', layout: 'list', dark: false},
+  {id: 'ocak', name: 'Ocak', hint: 'Kömür zemin, köz turuncusu, kalın başlıklar. Kebap, ocakbaşı, ızgara, burger.', layout: 'list', dark: true},
+  {id: 'kahvalti', name: 'Kahvaltı', hint: 'Tereyağı sarısı, domates kırmızısı, yuvarlak kartlar. Kahvaltı, pastane, aile kafesi.', layout: 'cards', dark: false},
+  {id: 'atolye', name: 'Atölye', hint: 'Yalın ve modern, ince çizgiler. Nitelikli kahve, bistro, şarap barı.', layout: 'list', dark: false},
+  {id: 'gece', name: 'Gece', hint: 'Siyah zemin, altın vurgu. Kokteyl bar, rooftop, akşam fine dining, otel barı.', layout: 'list', dark: true},
+  {id: 'vitrin', name: 'Fotoğraflı vitrin', hint: 'Büyük yemek fotoğrafları, ikili ızgara. Fotoğrafı bol menüler.', layout: 'grid', dark: false},
+] as const;
+export type ThemeId = (typeof THEMES)[number]['id'];
+export const isTheme = (v: unknown): v is ThemeId => THEMES.some((t) => t.id === v);
+export const ACCENT_RE = /^#[0-9a-f]{6}$/;
+/** Where an uploaded image is served; `thumb` gives the small list version of a dish photo. */
+export const imageUrl = (id: string, thumb = false) => `/img/${id}${thumb ? '?t=1' : ''}`;
 export type Category = {id: string; sort: number; name: Localized; hidden: boolean};
 export type Item = {
   id: string;
@@ -81,6 +118,8 @@ export type Item = {
   tags: string[];
   soldOut: boolean;
   hidden: boolean;
+  /** Image id of the dish photo. */
+  photo: string | null;
 };
 export type FullMenu = {venue: Venue; categories: Category[]; items: Item[]};
 

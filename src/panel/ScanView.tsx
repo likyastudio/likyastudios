@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {MENU_LANGS, formatPrice, isLang, parsePrice, type FullMenu, type Localized, type MenuLang} from '../shared/menu-model';
 import {api} from './api';
 import {ErrorNote, errText} from './PanelApp';
+import {parseMenuText} from './textImport';
 
 type Quota = {scan: number; translate: number; unlimited: boolean; budgetLeft?: number};
 type DraftItem = {name: string; description: string; price: string; keep: boolean};
@@ -88,6 +89,39 @@ async function toJpeg(file: File): Promise<string> {
   return canvas.toDataURL('image/jpeg', 0.82);
 }
 
+/** Renders PDF pages to JPEG images in the browser (digital menus arrive as PDF from designers). */
+async function pdfToJpegs(file: File, maxPages: number): Promise<{images: string[]; pages: number}> {
+  const [pdfjs, worker] = await Promise.all([import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?url')]);
+  pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+  const task = pdfjs.getDocument({data: new Uint8Array(await file.arrayBuffer())});
+  const doc = await task.promise;
+  const images: string[] = [];
+  try {
+    for (let n = 1; n <= Math.min(doc.numPages, maxPages); n++) {
+      const page = await doc.getPage(n);
+      const base = page.getViewport({scale: 1});
+      const viewport = page.getViewport({scale: MAX_SIDE / Math.max(base.width, base.height)});
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      await page.render({canvas, viewport, background: '#ffffff'}).promise;
+      images.push(canvas.toDataURL('image/jpeg', 0.85));
+    }
+    return {images, pages: doc.numPages};
+  } finally {
+    void task.destroy();
+  }
+}
+
+const TEXT_EXAMPLE = `ÇORBALAR
+Mercimek Çorbası 120
+Ezogelin 120
+
+ANA YEMEKLER
+Adana Kebap 380
+közlenmiş biber ve domatesle
+Tavuk Şiş 320`;
+
 const langName = (code: MenuLang) => MENU_LANGS.find((l) => l.code === code)?.name ?? code;
 
 export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: string) => Promise<void>}) {
@@ -99,6 +133,8 @@ export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: 
   const [mode, setMode] = useState<'append' | 'replace'>('append');
   const [translate, setTranslate] = useState(venue.langs.length > 1);
   const [busy, setBusy] = useState<string | null>(null);
+  const [source, setSource] = useState<'scan' | 'text'>('scan');
+  const [pasted, setPasted] = useState('');
   const [error, setError] = useState<string | null>(null);
   const camera = useRef<HTMLInputElement>(null);
   const gallery = useRef<HTMLInputElement>(null);
@@ -113,13 +149,29 @@ export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: 
     if (!list?.length) return;
     setError(null);
     try {
-      const room = MAX_PHOTOS - photos.length;
-      const picked = [...list].slice(0, room);
-      if (list.length > room) setError(`Bir seferde en fazla ${MAX_PHOTOS} fotoğraf okunur.`);
-      const urls = await Promise.all(picked.map(toJpeg));
+      let room = MAX_PHOTOS - photos.length;
+      const urls: string[] = [];
+      for (const file of [...list]) {
+        if (room <= 0) {
+          setError(`Bir seferde en fazla ${MAX_PHOTOS} sayfa okunur. Kalanları bu okuma bittikten sonra ekleyin.`);
+          break;
+        }
+        if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+          setBusy('PDF sayfaları hazırlanıyor…');
+          const {images, pages} = await pdfToJpegs(file, room);
+          if (pages > images.length) setError(`PDF’in ilk ${images.length} sayfası alındı (toplam ${pages}). Kalan sayfaları bu okuma bittikten sonra ekleyin.`);
+          urls.push(...images);
+          room -= images.length;
+        } else {
+          urls.push(await toJpeg(file));
+          room--;
+        }
+      }
       setPhotos((p) => [...p, ...urls]);
     } catch {
-      setError('Fotoğraf açılamadı. JPEG ya da PNG kullanın (iPhone’da Ayarlar › Kamera › Biçimler › “En Uyumlu”).');
+      setError('Dosya açılamadı. Fotoğraf için JPEG/PNG, belge için PDF kullanın (iPhone’da Ayarlar › Kamera › Biçimler › “En Uyumlu”).');
+    } finally {
+      setBusy(null);
     }
   }
 
@@ -141,12 +193,24 @@ export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: 
         })),
       );
       setMode(menu.items.length ? 'append' : 'replace');
+      setSource('scan');
     } catch (e) {
       setError(errText(e));
     } finally {
       setBusy(null);
       void loadQuota();
     }
+  }
+
+  /** Free and exact: no AI, the text is split into categories, items and prices by simple rules. */
+  function readText() {
+    setError(null);
+    const cats = parseMenuText(pasted);
+    if (!cats.length) return setError('Metinden ürün çıkarılamadı. Her ürünü ayrı satıra, fiyatı satır sonuna yazın (örnekteki gibi).');
+    setTextLang(venue.defaultLang);
+    setDraft(cats.map((c) => ({name: c.name, items: c.items.map((i) => ({...i, keep: true}))})));
+    setMode(menu.items.length ? 'append' : 'replace');
+    setSource('text');
   }
 
   const editCat = (ci: number, patch: Partial<DraftCat>) => setDraft((d) => d!.map((c, i) => (i === ci ? {...c, ...patch} : c)));
@@ -200,6 +264,7 @@ export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: 
       const r = await api<{imported: number}>('POST', `venues/${venue.id}/import`, body);
       setDraft(null);
       setPhotos([]);
+      if (source === 'text') setPasted('');
       await onImported(`${r.imported} ürün aktarıldı. Fiyatları, çevirileri ve alerjenleri kontrol edin.`);
     } catch (e) {
       setError(errText(e));
@@ -215,7 +280,7 @@ export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: 
       <section className="p-card">
         <h2>Kağıt menüden aktar</h2>
         <p className="p-muted">
-          Basılı menünüzün fotoğrafını çekin; yapay zekâ kategorileri, ürünleri, açıklamaları ve fiyatları okur. Sonucu kontrol edip düzeltirsiniz, onayladığınızda menünüze eklenir.
+          Basılı menünüzün fotoğrafını çekin ya da PDF’ini yükleyin; yapay zekâ kategorileri, ürünleri, açıklamaları ve fiyatları okur. Menünüz Excel, Word ya da WhatsApp’ta yazılıysa aşağıya yapıştırın. Sonucu kontrol edip düzeltirsiniz, onayladığınızda menünüze eklenir.
         </p>
         {quota && (
           <p className="p-hint">
@@ -226,7 +291,7 @@ export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: 
         )}
         <ul className="p-hint" style={{margin: 0, paddingInlineStart: 18}}>
           <li>Sayfayı düz tutun, gün ışığında ve parlamasız çekin; her fotoğrafta bir sayfa.</li>
-          <li>En fazla {MAX_PHOTOS} fotoğraf birlikte okunur. Fotoğraflar saklanmaz.</li>
+          <li>En fazla {MAX_PHOTOS} sayfa (fotoğraf ya da PDF sayfası) birlikte okunur. Dosyalar saklanmaz.</li>
           <li>Alerjenler okunmaz; aktardıktan sonra mutfağınızla kontrol edip işaretleyin.</li>
         </ul>
         <ErrorNote error={error} />
@@ -246,12 +311,12 @@ export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: 
             )}
             <div className="p-row">
               <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={(e) => (addFiles(e.target.files), (e.target.value = ''))} />
-              <input ref={gallery} type="file" accept="image/jpeg,image/png,image/webp,image/*" multiple hidden onChange={(e) => (addFiles(e.target.files), (e.target.value = ''))} />
+              <input ref={gallery} type="file" accept="image/jpeg,image/png,image/webp,image/*,application/pdf,.pdf" multiple hidden onChange={(e) => (addFiles(e.target.files), (e.target.value = ''))} />
               <button className="p-btn is-ghost" disabled={!!busy || photos.length >= MAX_PHOTOS} onClick={() => camera.current?.click()}>
                 📷 Fotoğraf çek
               </button>
               <button className="p-btn is-ghost" disabled={!!busy || photos.length >= MAX_PHOTOS} onClick={() => gallery.current?.click()}>
-                🖼️ Galeriden seç
+                🖼️ Galeriden / PDF seç
               </button>
               <button className="p-btn" disabled={!!busy || !photos.length || !!noScansLeft} onClick={read}>
                 Menüyü oku
@@ -266,6 +331,24 @@ export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: 
         )}
       </section>
 
+      {!draft && (
+        <section className="p-card">
+          <h2>Metinden ya da Excel’den yapıştır</h2>
+          <p className="p-muted">
+            Ücretsiz ve sınırsız: yapay zekâ kullanılmaz, okuma hakkınızdan düşmez. Excel’de sütunları (Kategori, Ürün, Fiyat, Açıklama) seçip kopyalayın ya da her ürünü ayrı satıra, fiyatı satır sonuna yazın. Büyük harfli ya da “:” ile biten satırlar kategori olur.
+          </p>
+          <label className="p-field">
+            Menü metni
+            <textarea className="p-input" rows={9} value={pasted} placeholder={TEXT_EXAMPLE} onChange={(e) => setPasted(e.target.value)} style={{fontFamily: 'inherit', resize: 'vertical'}} />
+          </label>
+          <div className="p-row">
+            <button className="p-btn" disabled={!!busy || !pasted.trim()} onClick={readText}>
+              Metni dönüştür
+            </button>
+          </div>
+        </section>
+      )}
+
       {draft && (
         <>
           <section className="p-card">
@@ -274,7 +357,11 @@ export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: 
               <span className="p-badge">{kept.length} ürün seçili</span>
               {badPrices.length > 0 && <span className="p-badge is-warn">{badPrices.length} fiyat kontrol edilmeli</span>}
             </div>
-            <p className="p-muted">Yapay zekâ hata yapabilir. Her satırı basılı menüyle karşılaştırın; istemediğiniz satırların işaretini kaldırın.</p>
+            <p className="p-muted">
+              {source === 'scan'
+                ? 'Yapay zekâ hata yapabilir. Her satırı basılı menüyle karşılaştırın; istemediğiniz satırların işaretini kaldırın.'
+                : 'Metin kurallarla bölündü. Kategori ve fiyatların doğru yere düştüğünü kontrol edin; istemediğiniz satırların işaretini kaldırın.'}
+            </p>
             {venue.langs.length > 1 && (
               <label className="p-field" style={{maxWidth: 280}}>
                 Menünün yazıldığı dil
@@ -362,7 +449,7 @@ export function ScanView({menu, onImported}: {menu: FullMenu; onImported: (msg: 
                 className="p-btn is-ghost"
                 disabled={!!busy}
                 onClick={() => {
-                  if (confirm('Okunan menü silinsin mi? Bu okuma hakkınızdan düşmüştü.')) setDraft(null);
+                  if (confirm(source === 'scan' ? 'Okunan menü silinsin mi? Bu okuma hakkınızdan düşmüştü.' : 'Dönüştürülen menü kapatılsın mı? Yapıştırdığınız metin kutuda kalır.')) setDraft(null);
                 }}
               >
                 Vazgeç

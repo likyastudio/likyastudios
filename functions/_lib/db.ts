@@ -1,8 +1,8 @@
 // Row <-> model mapping for venues, categories and items.
-import type {Category, FullMenu, Item, Venue} from '../../src/shared/menu-model';
+import {isTheme, type Category, type FullMenu, type Item, type Venue} from '../../src/shared/menu-model';
 import type {Env} from './env';
 
-type VenueRow = {id: string; slug: string; name: string; langs: string; default_lang: string; info: string; published: number; updated_at: number};
+type VenueRow = {id: string; slug: string; name: string; langs: string; default_lang: string; info: string; published: number; updated_at: number; logo: string | null; accent: string | null; theme: string | null; cover: string | null};
 type CategoryRow = {id: string; sort: number; name: string; hidden: number};
 type ItemRow = {
   id: string;
@@ -15,6 +15,7 @@ type ItemRow = {
   tags: string;
   sold_out: number;
   hidden: number;
+  photo: string | null;
 };
 
 const parse = <T>(s: string, fallback: T): T => {
@@ -34,6 +35,10 @@ export const toVenue = (r: VenueRow): Venue => ({
   info: parse(r.info, {}),
   published: !!r.published,
   updatedAt: r.updated_at,
+  logo: r.logo ?? null,
+  accent: r.accent ?? null,
+  theme: isTheme(r.theme) ? r.theme : null,
+  cover: r.cover ?? null,
 });
 const toCategory = (r: CategoryRow): Category => ({id: r.id, sort: r.sort, name: parse(r.name, {}), hidden: !!r.hidden});
 const toItem = (r: ItemRow): Item => ({
@@ -47,6 +52,7 @@ const toItem = (r: ItemRow): Item => ({
   tags: parse(r.tags, []),
   soldOut: !!r.sold_out,
   hidden: !!r.hidden,
+  photo: r.photo ?? null,
 });
 
 export async function venueBy(env: Env, field: 'id' | 'slug', value: string) {
@@ -58,7 +64,7 @@ export async function loadMenu(env: Env, venue: Venue): Promise<FullMenu> {
   const [cats, items] = await env.DB.batch([
     env.DB.prepare('SELECT id, sort, name, hidden FROM categories WHERE venue_id = ? ORDER BY sort, rowid').bind(venue.id),
     env.DB.prepare(
-      'SELECT id, category_id, sort, name, description, price_cents, allergens, tags, sold_out, hidden FROM items WHERE venue_id = ? ORDER BY sort, rowid',
+      'SELECT id, category_id, sort, name, description, price_cents, allergens, tags, sold_out, hidden, photo FROM items WHERE venue_id = ? ORDER BY sort, rowid',
     ).bind(venue.id),
   ]);
   return {venue, categories: (cats.results as CategoryRow[]).map(toCategory), items: (items.results as ItemRow[]).map(toItem)};
