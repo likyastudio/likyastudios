@@ -1,1 +1,1 @@
-export type Env = {DB: D1Database};
+export type Env = {DB: D1Database; AI: Ai};

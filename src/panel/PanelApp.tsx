@@ -4,6 +4,7 @@ import {MenuEditor} from './MenuEditor';
 import {InfoEditor} from './InfoEditor';
 import {QrView} from './QrView';
 import {AdminView} from './AdminView';
+import {ScanView} from './ScanView';
 import type {FullMenu, Venue} from '../shared/menu-model';
 
 export function Field({label, hint, children}: {label: string; hint?: string; children: ReactNode}) {
@@ -186,7 +187,7 @@ function PasswordCard() {
   );
 }
 
-type Tab = 'menu' | 'info' | 'qr' | 'admin' | 'account';
+type Tab = 'menu' | 'scan' | 'info' | 'qr' | 'admin' | 'account';
 
 function Dashboard({user, venues, reloadMe}: {user: User; venues: Venue[]; reloadMe: () => Promise<void>}) {
   const [venueId, setVenueId] = useState<string | null>(() => localStorage.getItem('lm_venue') ?? venues[0]?.id ?? null);
@@ -218,6 +219,7 @@ function Dashboard({user, venues, reloadMe}: {user: User; venues: Venue[]; reloa
     ...(activeId
       ? ([
           ['menu', 'Menü'],
+          ['scan', 'Kağıt menüden aktar'],
           ['info', 'İşletme bilgileri'],
           ['qr', 'QR kod'],
         ] as [Tab, string][])
@@ -270,6 +272,16 @@ function Dashboard({user, venues, reloadMe}: {user: User; venues: Venue[]; reloa
       <main className="p-wrap p-main">
         <ErrorNote error={error} />
         {tab === 'menu' && menu && <MenuEditor menu={menu} reload={reload} toast={toast.show} />}
+        {tab === 'scan' && menu && (
+          <ScanView
+            menu={menu}
+            onImported={async (msg) => {
+              await reload();
+              setTab('menu');
+              toast.show(msg);
+            }}
+          />
+        )}
         {tab === 'info' && menu && (
           <InfoEditor
             venue={menu.venue}

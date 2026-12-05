@@ -23,6 +23,7 @@ import {
   type SessionUser,
 } from '../_lib/auth';
 import {listVenues, loadMenu, venueBy} from '../_lib/db';
+import {checkVenueLimit, countVenueUse, ensureBudget, refundVenueUse, readMenuPhoto, remainingToday, translateTexts, usedNeuronsToday, DAILY_NEURON_BUDGET, type DraftCategory} from '../_lib/ai';
 import type {Env} from '../_lib/env';
 import {HttpError, fail, json, newId, now} from '../_lib/http';
 
@@ -377,11 +378,203 @@ const routes: [string, string, Handler][] = [
       const v = await needVenue(c, c.params[0]);
       const table = c.body.kind === 'categories' ? 'categories' : c.body.kind === 'items' ? 'items' : fail(400, 'Sıralama türü geçersiz.');
       const ids = Array.isArray(c.body.ids) ? (c.body.ids as unknown[]).filter((x): x is string => typeof x === 'string').slice(0, 500) : [];
+      // One statement for the whole list (the Workers Free plan allows ~50 queries per request).
       await c.env.DB.batch([
-        ...ids.map((id, i) => c.env.DB.prepare(`UPDATE ${table} SET sort = ? WHERE id = ? AND venue_id = ?`).bind(i, id, v.id)),
+        c.env.DB.prepare(
+          `UPDATE ${table} SET sort = (SELECT j.key FROM json_each(?1) j WHERE j.value = ${table}.id) WHERE venue_id = ?2 AND id IN (SELECT value FROM json_each(?1))`,
+        ).bind(JSON.stringify(ids), v.id),
         touch(c.env, v.id),
       ]);
       return json({ok: true});
+    },
+  ],
+  // ----- paper menu → digital menu (Workers AI) -----
+  [
+    'GET',
+    'venues/:id/ai',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const admin = c.user!.role === 'admin';
+      return json({
+        ...(await remainingToday(c.env, v.id)),
+        unlimited: admin,
+        budgetLeft: admin ? Math.max(0, DAILY_NEURON_BUDGET - (await usedNeuronsToday(c.env))) : undefined,
+      });
+    },
+  ],
+  [
+    'POST',
+    'venues/:id/scan',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const images = Array.isArray(c.body.images) ? (c.body.images as unknown[]) : [];
+      if (!images.length) fail(400, 'En az bir fotoğraf seçin.');
+      if (images.length > 4) fail(400, 'Bir seferde en fazla 4 fotoğraf okunabilir.');
+      for (const img of images)
+        if (typeof img !== 'string' || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img) || img.length > 2_500_000)
+          fail(400, 'Fotoğraflardan biri okunamadı. JPEG ya da PNG kullanın.');
+      await checkVenueLimit(c.env, v.id, 'scan', c.user!.role === 'admin');
+      await ensureBudget(c.env, images.length);
+      await countVenueUse(c.env, v.id, 'scan');
+      try {
+        const merged: DraftCategory[] = [];
+        let language = '';
+        for (const img of images as string[]) {
+          const r = await readMenuPhoto(c.env, img);
+          language ||= r.language;
+          for (const cat of r.categories) {
+            const same = merged.find((m) => m.name.toLocaleLowerCase('tr') === cat.name.toLocaleLowerCase('tr'));
+            if (same) same.items.push(...cat.items);
+            else merged.push(cat);
+          }
+        }
+        if (!merged.length) fail(422, 'Fotoğrafta menü bulunamadı. Menünün tamamı görünecek şekilde, düz ve aydınlık bir fotoğraf çekin.');
+        return json({language, categories: merged});
+      } catch (e) {
+        await refundVenueUse(c.env, v.id, 'scan');
+        throw e;
+      }
+    },
+  ],
+  [
+    'POST',
+    'venues/:id/translate',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const from = isLang(c.body.from) ? c.body.from : v.defaultLang;
+      const texts = Array.isArray(c.body.texts) ? (c.body.texts as unknown[]).map((t) => (typeof t === 'string' ? t.slice(0, 400) : '')) : [];
+      if (!texts.length) fail(400, 'Çevrilecek metin yok.');
+      if (texts.length > 400 || texts.join('').length > 30_000) fail(400, 'Bir seferde çevrilecek metin çok uzun.');
+      await checkVenueLimit(c.env, v.id, 'translate', c.user!.role === 'admin');
+      await countVenueUse(c.env, v.id, 'translate');
+      try {
+        const translations: Partial<Record<MenuLang, string[]>> = {};
+        for (const to of v.langs.filter((l) => l !== from)) translations[to] = await translateTexts(c.env, texts, from, to);
+        return json({from, translations});
+      } catch (e) {
+        await refundVenueUse(c.env, v.id, 'translate');
+        throw e;
+      }
+    },
+  ],
+  [
+    'POST',
+    'venues/:id/fill-translations',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const menu = await loadMenu(c.env, v);
+      const from = v.defaultLang;
+      type Slot = {table: 'categories' | 'items'; id: string; field: 'name' | 'description'; value: Localized};
+      const slots: Slot[] = [
+        ...menu.categories.map((x) => ({table: 'categories' as const, id: x.id, field: 'name' as const, value: x.name})),
+        ...menu.items.flatMap((x) => [
+          {table: 'items' as const, id: x.id, field: 'name' as const, value: x.name},
+          {table: 'items' as const, id: x.id, field: 'description' as const, value: x.description},
+        ]),
+      ].filter((s) => s.value[from]?.trim());
+      const targets = v.langs.filter((l) => l !== from);
+      const work = targets.map((to) => ({to, slots: slots.filter((s) => !s.value[to]?.trim())})).filter((w) => w.slots.length);
+      if (!work.length) return json({filled: 0});
+      await checkVenueLimit(c.env, v.id, 'translate', c.user!.role === 'admin');
+      await countVenueUse(c.env, v.id, 'translate');
+      let filled = 0;
+      try {
+        for (const w of work) {
+          const list = w.slots.slice(0, 400);
+          const out = await translateTexts(c.env, list.map((s) => s.value[from]!), from, w.to);
+          list.forEach((s, i) => {
+            s.value[w.to] = out[i];
+            filled++;
+          });
+        }
+      } catch (e) {
+        await refundVenueUse(c.env, v.id, 'translate');
+        throw e;
+      }
+      const groups = new Map<string, {id: string; v: string}[]>();
+      for (const s of slots) {
+        const k = `${s.table}.${s.field}`;
+        groups.set(k, [...(groups.get(k) ?? []), {id: s.id, v: JSON.stringify(s.value)}]);
+      }
+      await c.env.DB.batch([
+        ...[...groups].map(([k, rows]) => {
+          const [table, field] = k.split('.');
+          return c.env.DB.prepare(
+            `UPDATE ${table} SET ${field} = (SELECT json_extract(j.value, '$.v') FROM json_each(?1) j WHERE json_extract(j.value, '$.id') = ${table}.id) WHERE venue_id = ?2 AND id IN (SELECT json_extract(value, '$.id') FROM json_each(?1))`,
+          ).bind(JSON.stringify(rows), v.id);
+        }),
+        touch(c.env, v.id),
+      ]);
+      return json({filled});
+    },
+  ],
+  [
+    'POST',
+    'venues/:id/import',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const mode = c.body.mode === 'replace' ? 'replace' : 'append';
+      const cats = Array.isArray(c.body.categories) ? (c.body.categories as unknown[]).slice(0, 60) : [];
+      type In = {name: Localized; items: {name: Localized; description: Localized; priceCents: number | null}[]};
+      const clean: In[] = cats
+        .map((raw) => {
+          const r = (raw ?? {}) as Record<string, unknown>;
+          const items = (Array.isArray(r.items) ? (r.items as unknown[]) : []).slice(0, 200).map((ri) => {
+            const i = (ri ?? {}) as Record<string, unknown>;
+            return {name: localized(i.name, 120, 'Ürün adı'), description: localized(i.description, 400, 'Açıklama'), priceCents: price(i.priceCents)};
+          });
+          return {name: localized(r.name, 80, 'Kategori adı'), items: items.filter((i) => Object.keys(i.name).length)};
+        })
+        .filter((x) => Object.keys(x.name).length && x.items.length);
+      if (!clean.length) fail(400, 'Aktarılacak ürün yok.');
+      if (clean.reduce((n, x) => n + x.items.length, 0) > 600) fail(400, 'Bir seferde en fazla 600 ürün aktarılabilir.');
+
+      const stmts: D1PreparedStatement[] = [];
+      const newCats: {id: string; sort: number; name: string}[] = [];
+      const newItems: {id: string; cat: string; sort: number; name: string; description: string; price: number | null}[] = [];
+      let existing = (await loadMenu(c.env, v)).categories;
+      if (mode === 'replace') {
+        stmts.push(c.env.DB.prepare('DELETE FROM items WHERE venue_id = ?').bind(v.id), c.env.DB.prepare('DELETE FROM categories WHERE venue_id = ?').bind(v.id));
+        existing = [];
+      }
+      const key = (t: Localized) => (t[v.defaultLang] ?? Object.values(t)[0] ?? '').toLocaleLowerCase('tr').trim();
+      let catSort = existing.reduce((m, x) => Math.max(m, x.sort), -1) + 1;
+      const itemSort = new Map<string, number>();
+      if (mode === 'append') {
+        const rows = await c.env.DB.prepare('SELECT category_id, MAX(sort) AS m FROM items WHERE venue_id = ? GROUP BY category_id').bind(v.id).all<{category_id: string; m: number}>();
+        for (const r of rows.results) itemSort.set(r.category_id, r.m + 1);
+      }
+      let count = 0;
+      for (const cat of clean) {
+        let catId = existing.find((e) => key(e.name) === key(cat.name))?.id;
+        if (!catId) {
+          catId = newId();
+          newCats.push({id: catId, sort: catSort++, name: JSON.stringify(cat.name)});
+          existing.push({id: catId, sort: catSort, name: cat.name, hidden: false});
+        }
+        for (const it of cat.items) {
+          const sort = itemSort.get(catId) ?? 0;
+          itemSort.set(catId, sort + 1);
+          newItems.push({id: newId(), cat: catId, sort, name: JSON.stringify(it.name), description: JSON.stringify(it.description), price: it.priceCents});
+          count++;
+        }
+      }
+      // Rows go in as one JSON parameter each, so the whole import is a handful of queries.
+      if (newCats.length)
+        stmts.push(
+          c.env.DB.prepare(
+            "INSERT INTO categories (id, venue_id, sort, name) SELECT json_extract(value, '$.id'), ?2, json_extract(value, '$.sort'), json_extract(value, '$.name') FROM json_each(?1)",
+          ).bind(JSON.stringify(newCats), v.id),
+        );
+      stmts.push(
+        c.env.DB.prepare(
+          "INSERT INTO items (id, venue_id, category_id, sort, name, description, price_cents, updated_at) SELECT json_extract(value, '$.id'), ?2, json_extract(value, '$.cat'), json_extract(value, '$.sort'), json_extract(value, '$.name'), json_extract(value, '$.description'), json_extract(value, '$.price'), ?3 FROM json_each(?1)",
+        ).bind(JSON.stringify(newItems), v.id, now()),
+      );
+      stmts.push(touch(c.env, v.id));
+      // A single batch is one transaction, so "replace" never leaves a half-empty menu.
+      await c.env.DB.batch(stmts);
+      return json({imported: count, mode});
     },
   ],
   // ----- admin (Likya Studios) -----
@@ -485,7 +678,7 @@ export const onRequest: PagesFunction<Env> = async ({request, env}) => {
       let body: Record<string, unknown> = {};
       if (method !== 'GET') {
         const text = await request.text();
-        if (text.length > 64_000) fail(413, 'İstek çok büyük.');
+        if (text.length > (path.endsWith('/scan') ? 10_500_000 : 200_000)) fail(413, 'İstek çok büyük.');
         try {
           body = text ? JSON.parse(text) : {};
         } catch {

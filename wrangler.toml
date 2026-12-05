@@ -9,3 +9,8 @@ binding = "DB"
 database_name = "likya-menu"
 database_id = "edefe798-e6c2-4975-8b9f-e4c807a65e61"
 migrations_dir = "migrations"
+
+# Workers AI reads paper-menu photos and drafts translations. Usage is capped in code
+# (functions/_lib/ai.ts) to stay inside the free daily allocation.
+[ai]
+binding = "AI"

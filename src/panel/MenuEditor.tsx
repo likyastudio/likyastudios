@@ -332,6 +332,24 @@ export function MenuEditor(props: Props) {
   }
 
   const soldOut = items.filter((i) => i.soldOut).length;
+  const others = venue.langs.filter((l) => l !== venue.defaultLang);
+  const missingCount = others.length
+    ? [...categories.map((c) => c.name), ...items.flatMap((i) => [i.name, i.description])].filter((t) => t[venue.defaultLang]?.trim()).reduce((n, t) => n + others.filter((l) => !t[l]?.trim()).length, 0)
+    : 0;
+  const [filling, setFilling] = useState(false);
+  async function fillTranslations() {
+    setFilling(true);
+    setError(null);
+    try {
+      const r = await api<{filled: number}>('POST', `venues/${venue.id}/fill-translations`, {});
+      await reload();
+      toast(r.filled ? `${r.filled} çeviri eklendi. Lütfen kontrol edin.` : 'Eksik çeviri yok.');
+    } catch (err) {
+      setError(errText(err));
+    } finally {
+      setFilling(false);
+    }
+  }
   return (
     <>
       <div className="p-card">
@@ -358,6 +376,15 @@ export function MenuEditor(props: Props) {
                 {langName(l)}
               </button>
             ))}
+          </div>
+        )}
+        {missingCount > 0 && (
+          <div className="p-row">
+            <span className="p-badge is-warn">{missingCount} çeviri eksik</span>
+            <button className="p-btn is-ghost is-small" disabled={filling} onClick={fillTranslations}>
+              {filling ? 'Çevriliyor…' : 'Eksik çevirileri otomatik doldur'}
+            </button>
+            <span className="p-hint">Yapay zekâ taslağıdır; yayına almadan önce kontrol edin.</span>
           </div>
         )}
         <p className="p-hint">“Bitti” düğmesi ürünü misafir menüsünden hemen kaldırır; tekrar kapatınca geri gelir.</p>
