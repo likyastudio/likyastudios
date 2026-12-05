@@ -1,0 +1,11 @@
+# Cloudflare Pages project for likya.studio: the static site in dist/ plus
+# Pages Functions in functions/ (guest menus at /m/<slug>, panel API at /api/*).
+name = "likya-studio"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "likya-menu"
+database_id = "edefe798-e6c2-4975-8b9f-e4c807a65e61"
+migrations_dir = "migrations"

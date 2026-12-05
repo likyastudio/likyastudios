@@ -1,0 +1,504 @@
+// Panel API for Likya Menü. Every route below /api is handled here.
+import {
+  ALLERGENS,
+  RESERVED_SLUGS,
+  SLUG_RE,
+  TAGS,
+  isLang,
+  type Localized,
+  type MenuLang,
+  type VenueInfo,
+} from '../../src/shared/menu-model';
+import {
+  SETUP_SECONDS,
+  canEditVenue,
+  checkPasswordRules,
+  currentUser,
+  endSession,
+  hashPassword,
+  randomToken,
+  sha256,
+  startSession,
+  verifyPassword,
+  type SessionUser,
+} from '../_lib/auth';
+import {listVenues, loadMenu, venueBy} from '../_lib/db';
+import type {Env} from '../_lib/env';
+import {HttpError, fail, json, newId, now} from '../_lib/http';
+
+type Ctx = {req: Request; env: Env; params: string[]; body: Record<string, unknown>; user: SessionUser | null};
+type Handler = (c: Ctx) => Promise<Response>;
+
+// ---------- input checks ----------
+
+const str = (v: unknown, max: number, field: string): string => {
+  if (v === undefined || v === null) return '';
+  if (typeof v !== 'string') fail(400, `${field} geçersiz.`);
+  const t = (v as string).trim();
+  if (t.length > max) fail(400, `${field} en fazla ${max} karakter olabilir.`);
+  return t;
+};
+
+const localized = (v: unknown, max: number, field: string): Localized => {
+  if (v === undefined || v === null) return {};
+  if (typeof v !== 'object' || Array.isArray(v)) fail(400, `${field} geçersiz.`);
+  const out: Localized = {};
+  for (const [k, val] of Object.entries(v as object)) {
+    if (!isLang(k)) continue;
+    const t = str(val, max, field);
+    if (t) out[k] = t;
+  }
+  return out;
+};
+
+const codes = (v: unknown, allowed: string[], field: string): string[] => {
+  if (v === undefined) return [];
+  if (!Array.isArray(v)) fail(400, `${field} geçersiz.`);
+  return [...new Set((v as unknown[]).filter((x): x is string => typeof x === 'string' && allowed.includes(x)))];
+};
+
+const price = (v: unknown): number | null => {
+  if (v === null || v === undefined || v === '') return null;
+  if (typeof v !== 'number' || !Number.isInteger(v) || v < 0 || v > 100_000_000) fail(400, 'Fiyat geçersiz.');
+  return v as number;
+};
+
+const langs = (v: unknown): MenuLang[] => {
+  if (!Array.isArray(v) || !v.length) fail(400, 'En az bir dil seçin.');
+  const out = [...new Set((v as unknown[]).filter(isLang))];
+  if (!out.length) fail(400, 'En az bir dil seçin.');
+  return out;
+};
+
+const info = (v: unknown): VenueInfo => {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) fail(400, 'İşletme bilgileri geçersiz.');
+  const o = v as Record<string, unknown>;
+  const url = (x: unknown, field: string) => {
+    const t = str(x, 500, field);
+    if (t && !/^https:\/\//i.test(t)) fail(400, `${field} https:// ile başlamalı.`);
+    return t;
+  };
+  const out: VenueInfo = {
+    phone: str(o.phone, 40, 'Telefon'),
+    whatsapp: str(o.whatsapp, 40, 'WhatsApp'),
+    instagram: str(o.instagram, 60, 'Instagram').replace(/^@/, ''),
+    address: str(o.address, 300, 'Adres'),
+    mapsUrl: url(o.mapsUrl, 'Harita linki'),
+    hours: str(o.hours, 300, 'Çalışma saatleri'),
+    wifiName: str(o.wifiName, 64, 'Wi-Fi adı'),
+    wifiPassword: str(o.wifiPassword, 64, 'Wi-Fi şifresi'),
+    note: localized(o.note, 400, 'Not'),
+  };
+  return Object.fromEntries(Object.entries(out).filter(([, x]) => (typeof x === 'string' ? x : Object.keys(x as object).length))) as VenueInfo;
+};
+
+// ---------- access checks ----------
+
+const needUser = (c: Ctx): SessionUser => c.user ?? fail(401, 'Oturum açmanız gerekiyor.');
+const needAdmin = (c: Ctx): SessionUser => {
+  const u = needUser(c);
+  if (u.role !== 'admin') fail(403, 'Bu işlem için yetkiniz yok.');
+  return u;
+};
+
+async function needVenue(c: Ctx, venueId: string) {
+  const u = needUser(c);
+  if (!canEditVenue(u, venueId)) fail(403, 'Bu işletmeye erişiminiz yok.');
+  return (await venueBy(c.env, 'id', venueId)) ?? fail(404, 'İşletme bulunamadı.');
+}
+
+async function venueOf(c: Ctx, table: 'categories' | 'items', id: string) {
+  const row = await c.env.DB.prepare(`SELECT venue_id FROM ${table} WHERE id = ?`).bind(id).first<{venue_id: string}>();
+  if (!row) fail(404, 'Kayıt bulunamadı.');
+  await needVenue(c, row!.venue_id);
+  return row!.venue_id;
+}
+
+const touch = (env: Env, venueId: string) => env.DB.prepare('UPDATE venues SET updated_at = ? WHERE id = ?').bind(now(), venueId);
+
+function setupLink(req: Request, token: string) {
+  return `${new URL(req.url).origin}/panel?kurulum=${encodeURIComponent(token)}`;
+}
+
+async function issueSetup(env: Env, userId: string) {
+  const token = randomToken();
+  await env.DB.prepare('UPDATE users SET setup_token_hash = ?, setup_expires = ? WHERE id = ?')
+    .bind(await sha256(token), now() + SETUP_SECONDS, userId)
+    .run();
+  return token;
+}
+
+// ---------- handlers ----------
+
+const DUMMY_HASH = 'pbkdf2$100000$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=';
+
+const routes: [string, string, Handler][] = [
+  [
+    'POST',
+    'login',
+    async (c) => {
+      const email = str(c.body.email, 200, 'E-posta').toLowerCase();
+      const password = typeof c.body.password === 'string' ? c.body.password : '';
+      const u = await c.env.DB.prepare('SELECT id, pass_hash, failed_logins, locked_until FROM users WHERE email = ?')
+        .bind(email)
+        .first<{id: string; pass_hash: string | null; failed_logins: number; locked_until: number | null}>();
+      if (u?.locked_until && u.locked_until > now()) fail(429, 'Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.');
+      const ok = await verifyPassword(password, u?.pass_hash ?? DUMMY_HASH);
+      if (!u || !ok) {
+        if (u) {
+          const fails = u.failed_logins + 1;
+          await c.env.DB.prepare('UPDATE users SET failed_logins = ?, locked_until = ? WHERE id = ?')
+            .bind(fails >= 10 ? 0 : fails, fails >= 10 ? now() + 15 * 60 : null, u.id)
+            .run();
+        }
+        fail(401, 'E-posta veya şifre hatalı.');
+      }
+      await c.env.DB.prepare('UPDATE users SET failed_logins = 0, locked_until = NULL WHERE id = ?').bind(u!.id).run();
+      return json({ok: true}, 200, {'set-cookie': await startSession(c.env, c.req, u!.id)});
+    },
+  ],
+  ['POST', 'logout', async (c) => json({ok: true}, 200, {'set-cookie': await endSession(c.env, c.req)})],
+  [
+    'GET',
+    'me',
+    async (c) => {
+      if (!c.user) return json({user: null});
+      const venues = c.user.role === 'admin' ? await listVenues(c.env) : c.user.venueId ? [await venueBy(c.env, 'id', c.user.venueId)].filter(Boolean) : [];
+      return json({user: c.user, venues});
+    },
+  ],
+  [
+    'GET',
+    'setup',
+    async (c) => {
+      const token = new URL(c.req.url).searchParams.get('token') ?? '';
+      const u = await c.env.DB.prepare(
+        'SELECT u.email, u.role, v.name AS venue FROM users u LEFT JOIN venues v ON v.id = u.venue_id WHERE u.setup_token_hash = ? AND u.setup_expires > ?',
+      )
+        .bind(await sha256(token), now())
+        .first<{email: string | null; role: string; venue: string | null}>();
+      if (!u) fail(404, 'Bu link geçersiz ya da süresi dolmuş. Likya Studios’tan yeni link isteyin.');
+      return json(u);
+    },
+  ],
+  [
+    'POST',
+    'setup',
+    async (c) => {
+      const token = str(c.body.token, 200, 'Link');
+      const password = checkPasswordRules(c.body.password);
+      const u = await c.env.DB.prepare('SELECT id, email FROM users WHERE setup_token_hash = ? AND setup_expires > ?')
+        .bind(await sha256(token), now())
+        .first<{id: string; email: string | null}>();
+      if (!u) fail(404, 'Bu link geçersiz ya da süresi dolmuş. Likya Studios’tan yeni link isteyin.');
+      let email = u!.email;
+      if (!email) {
+        email = str(c.body.email, 200, 'E-posta').toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail(400, 'Geçerli bir e-posta adresi yazın.');
+        const taken = await c.env.DB.prepare('SELECT 1 FROM users WHERE email = ? AND id != ?').bind(email, u!.id).first();
+        if (taken) fail(409, 'Bu e-posta adresiyle zaten bir hesap var.');
+      }
+      await c.env.DB.batch([
+        c.env.DB.prepare('UPDATE users SET email = ?, pass_hash = ?, setup_token_hash = NULL, setup_expires = NULL, failed_logins = 0, locked_until = NULL WHERE id = ?').bind(
+          email,
+          await hashPassword(password),
+          u!.id,
+        ),
+        c.env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u!.id),
+      ]);
+      return json({ok: true}, 200, {'set-cookie': await startSession(c.env, c.req, u!.id)});
+    },
+  ],
+  [
+    'POST',
+    'password',
+    async (c) => {
+      const u = needUser(c);
+      const current = typeof c.body.current === 'string' ? c.body.current : '';
+      const next = checkPasswordRules(c.body.next);
+      const row = await c.env.DB.prepare('SELECT pass_hash FROM users WHERE id = ?').bind(u.id).first<{pass_hash: string | null}>();
+      if (!(await verifyPassword(current, row?.pass_hash ?? null))) fail(400, 'Mevcut şifre hatalı.');
+      await c.env.DB.batch([
+        c.env.DB.prepare('UPDATE users SET pass_hash = ? WHERE id = ?').bind(await hashPassword(next), u.id),
+        c.env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id),
+      ]);
+      return json({ok: true}, 200, {'set-cookie': await startSession(c.env, c.req, u.id)});
+    },
+  ],
+  ['GET', 'venues/:id', async (c) => json(await loadMenu(c.env, await needVenue(c, c.params[0])))],
+  [
+    'PATCH',
+    'venues/:id',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const b = c.body;
+      const name = b.name !== undefined ? str(b.name, 120, 'İşletme adı') || fail(400, 'İşletme adı boş olamaz.') : v.name;
+      const l = b.langs !== undefined ? langs(b.langs) : v.langs;
+      const def = b.defaultLang !== undefined ? (isLang(b.defaultLang) ? b.defaultLang : fail(400, 'Ana dil geçersiz.')) : v.defaultLang;
+      if (!l.includes(def as MenuLang)) fail(400, 'Ana dil, seçili diller arasında olmalı.');
+      const inf = b.info !== undefined ? info(b.info) : v.info;
+      const published = b.published !== undefined ? !!b.published : v.published;
+      await c.env.DB.prepare('UPDATE venues SET name = ?, langs = ?, default_lang = ?, info = ?, published = ?, updated_at = ? WHERE id = ?')
+        .bind(name, JSON.stringify(l), def, JSON.stringify(inf), published ? 1 : 0, now(), v.id)
+        .run();
+      return json(await venueBy(c.env, 'id', v.id));
+    },
+  ],
+  [
+    'POST',
+    'venues/:id/categories',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const name = localized(c.body.name, 80, 'Kategori adı');
+      if (!Object.keys(name).length) fail(400, 'Kategori adı boş olamaz.');
+      const max = await c.env.DB.prepare('SELECT COALESCE(MAX(sort), -1) AS m FROM categories WHERE venue_id = ?').bind(v.id).first<{m: number}>();
+      const id = newId();
+      await c.env.DB.batch([
+        c.env.DB.prepare('INSERT INTO categories (id, venue_id, sort, name) VALUES (?, ?, ?, ?)').bind(id, v.id, (max?.m ?? -1) + 1, JSON.stringify(name)),
+        touch(c.env, v.id),
+      ]);
+      return json({id}, 201);
+    },
+  ],
+  [
+    'PATCH',
+    'categories/:id',
+    async (c) => {
+      const venueId = await venueOf(c, 'categories', c.params[0]);
+      const sets: string[] = [];
+      const vals: unknown[] = [];
+      if (c.body.name !== undefined) {
+        const name = localized(c.body.name, 80, 'Kategori adı');
+        if (!Object.keys(name).length) fail(400, 'Kategori adı boş olamaz.');
+        sets.push('name = ?');
+        vals.push(JSON.stringify(name));
+      }
+      if (c.body.hidden !== undefined) {
+        sets.push('hidden = ?');
+        vals.push(c.body.hidden ? 1 : 0);
+      }
+      if (!sets.length) fail(400, 'Değişiklik yok.');
+      await c.env.DB.batch([c.env.DB.prepare(`UPDATE categories SET ${sets.join(', ')} WHERE id = ?`).bind(...vals, c.params[0]), touch(c.env, venueId)]);
+      return json({ok: true});
+    },
+  ],
+  [
+    'DELETE',
+    'categories/:id',
+    async (c) => {
+      const venueId = await venueOf(c, 'categories', c.params[0]);
+      await c.env.DB.batch([
+        c.env.DB.prepare('DELETE FROM items WHERE category_id = ?').bind(c.params[0]),
+        c.env.DB.prepare('DELETE FROM categories WHERE id = ?').bind(c.params[0]),
+        touch(c.env, venueId),
+      ]);
+      return json({ok: true});
+    },
+  ],
+  [
+    'POST',
+    'venues/:id/items',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const categoryId = str(c.body.categoryId, 40, 'Kategori');
+      const cat = await c.env.DB.prepare('SELECT 1 FROM categories WHERE id = ? AND venue_id = ?').bind(categoryId, v.id).first();
+      if (!cat) fail(400, 'Kategori bulunamadı.');
+      const name = localized(c.body.name, 120, 'Ürün adı');
+      if (!Object.keys(name).length) fail(400, 'Ürün adı boş olamaz.');
+      const max = await c.env.DB.prepare('SELECT COALESCE(MAX(sort), -1) AS m FROM items WHERE category_id = ?').bind(categoryId).first<{m: number}>();
+      const id = newId();
+      await c.env.DB.batch([
+        c.env.DB.prepare(
+          'INSERT INTO items (id, venue_id, category_id, sort, name, description, price_cents, allergens, tags, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        ).bind(
+          id,
+          v.id,
+          categoryId,
+          (max?.m ?? -1) + 1,
+          JSON.stringify(name),
+          JSON.stringify(localized(c.body.description, 400, 'Açıklama')),
+          price(c.body.priceCents),
+          JSON.stringify(codes(c.body.allergens, ALLERGENS.map((a) => a.code), 'Alerjenler')),
+          JSON.stringify(codes(c.body.tags, TAGS.map((t) => t.code), 'Etiketler')),
+          now(),
+        ),
+        touch(c.env, v.id),
+      ]);
+      return json({id}, 201);
+    },
+  ],
+  [
+    'PATCH',
+    'items/:id',
+    async (c) => {
+      const venueId = await venueOf(c, 'items', c.params[0]);
+      const b = c.body;
+      const sets: string[] = [];
+      const vals: unknown[] = [];
+      const add = (col: string, val: unknown) => {
+        sets.push(`${col} = ?`);
+        vals.push(val);
+      };
+      if (b.name !== undefined) {
+        const name = localized(b.name, 120, 'Ürün adı');
+        if (!Object.keys(name).length) fail(400, 'Ürün adı boş olamaz.');
+        add('name', JSON.stringify(name));
+      }
+      if (b.description !== undefined) add('description', JSON.stringify(localized(b.description, 400, 'Açıklama')));
+      if (b.priceCents !== undefined) add('price_cents', price(b.priceCents));
+      if (b.allergens !== undefined) add('allergens', JSON.stringify(codes(b.allergens, ALLERGENS.map((a) => a.code), 'Alerjenler')));
+      if (b.tags !== undefined) add('tags', JSON.stringify(codes(b.tags, TAGS.map((t) => t.code), 'Etiketler')));
+      if (b.soldOut !== undefined) add('sold_out', b.soldOut ? 1 : 0);
+      if (b.hidden !== undefined) add('hidden', b.hidden ? 1 : 0);
+      if (b.categoryId !== undefined) {
+        const cat = await c.env.DB.prepare('SELECT 1 FROM categories WHERE id = ? AND venue_id = ?').bind(str(b.categoryId, 40, 'Kategori'), venueId).first();
+        if (!cat) fail(400, 'Kategori bulunamadı.');
+        add('category_id', b.categoryId);
+      }
+      if (!sets.length) fail(400, 'Değişiklik yok.');
+      add('updated_at', now());
+      await c.env.DB.batch([c.env.DB.prepare(`UPDATE items SET ${sets.join(', ')} WHERE id = ?`).bind(...vals, c.params[0]), touch(c.env, venueId)]);
+      return json({ok: true});
+    },
+  ],
+  [
+    'DELETE',
+    'items/:id',
+    async (c) => {
+      const venueId = await venueOf(c, 'items', c.params[0]);
+      await c.env.DB.batch([c.env.DB.prepare('DELETE FROM items WHERE id = ?').bind(c.params[0]), touch(c.env, venueId)]);
+      return json({ok: true});
+    },
+  ],
+  [
+    'POST',
+    'venues/:id/reorder',
+    async (c) => {
+      const v = await needVenue(c, c.params[0]);
+      const table = c.body.kind === 'categories' ? 'categories' : c.body.kind === 'items' ? 'items' : fail(400, 'Sıralama türü geçersiz.');
+      const ids = Array.isArray(c.body.ids) ? (c.body.ids as unknown[]).filter((x): x is string => typeof x === 'string').slice(0, 500) : [];
+      await c.env.DB.batch([
+        ...ids.map((id, i) => c.env.DB.prepare(`UPDATE ${table} SET sort = ? WHERE id = ? AND venue_id = ?`).bind(i, id, v.id)),
+        touch(c.env, v.id),
+      ]);
+      return json({ok: true});
+    },
+  ],
+  // ----- admin (Likya Studios) -----
+  [
+    'POST',
+    'admin/venues',
+    async (c) => {
+      needAdmin(c);
+      const name = str(c.body.name, 120, 'İşletme adı') || fail(400, 'İşletme adı boş olamaz.');
+      const slug = str(c.body.slug, 48, 'Adres');
+      if (!SLUG_RE.test(slug)) fail(400, 'Adres yalnızca küçük harf, rakam ve tire içerebilir.');
+      if (RESERVED_SLUGS.includes(slug)) fail(400, 'Bu adres kullanılamaz; başka bir adres seçin.');
+      if (await venueBy(c.env, 'slug', slug)) fail(409, 'Bu adres kullanılıyor.');
+      const l = c.body.langs !== undefined ? langs(c.body.langs) : (['tr'] as MenuLang[]);
+      const id = newId();
+      await c.env.DB.prepare('INSERT INTO venues (id, slug, name, langs, default_lang, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, slug, name, JSON.stringify(l), l[0], now(), now())
+        .run();
+      return json(await venueBy(c.env, 'id', id), 201);
+    },
+  ],
+  [
+    'GET',
+    'admin/users',
+    async (c) => {
+      needAdmin(c);
+      const venueId = new URL(c.req.url).searchParams.get('venueId');
+      const q = venueId
+        ? c.env.DB.prepare('SELECT id, email, role, venue_id, pass_hash IS NOT NULL AS active, setup_expires FROM users WHERE venue_id = ? ORDER BY created_at').bind(venueId)
+        : c.env.DB.prepare('SELECT id, email, role, venue_id, pass_hash IS NOT NULL AS active, setup_expires FROM users ORDER BY role, created_at');
+      return json((await q.all()).results);
+    },
+  ],
+  [
+    'POST',
+    'admin/invites',
+    async (c) => {
+      needAdmin(c);
+      const role = c.body.role === 'admin' ? 'admin' : 'owner';
+      const venueId = role === 'owner' ? str(c.body.venueId, 40, 'İşletme') : null;
+      if (role === 'owner' && !(await venueBy(c.env, 'id', venueId!))) fail(400, 'İşletme bulunamadı.');
+      const email = str(c.body.email, 200, 'E-posta').toLowerCase() || null;
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail(400, 'Geçerli bir e-posta adresi yazın.');
+      if (email && (await c.env.DB.prepare('SELECT 1 FROM users WHERE email = ?').bind(email).first())) fail(409, 'Bu e-posta adresiyle zaten bir hesap var.');
+      const id = newId();
+      await c.env.DB.prepare('INSERT INTO users (id, email, role, venue_id, created_at) VALUES (?, ?, ?, ?, ?)').bind(id, email, role, venueId, now()).run();
+      return json({id, link: setupLink(c.req, await issueSetup(c.env, id))}, 201);
+    },
+  ],
+  [
+    'POST',
+    'admin/users/:id/reset',
+    async (c) => {
+      needAdmin(c);
+      const u = await c.env.DB.prepare('SELECT id FROM users WHERE id = ?').bind(c.params[0]).first<{id: string}>();
+      if (!u) fail(404, 'Hesap bulunamadı.');
+      return json({link: setupLink(c.req, await issueSetup(c.env, u!.id))});
+    },
+  ],
+  [
+    'DELETE',
+    'admin/users/:id',
+    async (c) => {
+      const me = needAdmin(c);
+      if (c.params[0] === me.id) fail(400, 'Kendi hesabınızı silemezsiniz.');
+      await c.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(c.params[0]).run();
+      return json({ok: true});
+    },
+  ],
+];
+
+function match(pattern: string, path: string): string[] | null {
+  const a = pattern.split('/');
+  const b = path.split('/');
+  if (a.length !== b.length) return null;
+  const params: string[] = [];
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === ':id') {
+      if (!/^[a-z0-9]{1,40}$/i.test(b[i])) return null;
+      params.push(b[i]);
+    } else if (a[i] !== b[i]) return null;
+  }
+  return params;
+}
+
+export const onRequest: PagesFunction<Env> = async ({request, env}) => {
+  try {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/^\/api\/?/, '').replace(/\/+$/, '');
+    const method = request.method.toUpperCase();
+    // Writes must come from our own pages (blocks cross-site form posts).
+    if (method !== 'GET') {
+      const origin = request.headers.get('origin');
+      if (origin && origin !== url.origin) fail(403, 'İzin verilmeyen kaynak.');
+      if (!(request.headers.get('content-type') ?? '').includes('application/json')) fail(415, 'JSON bekleniyor.');
+    }
+    for (const [m, pattern, handler] of routes) {
+      if (m !== method) continue;
+      const params = match(pattern, path);
+      if (!params) continue;
+      let body: Record<string, unknown> = {};
+      if (method !== 'GET') {
+        const text = await request.text();
+        if (text.length > 64_000) fail(413, 'İstek çok büyük.');
+        try {
+          body = text ? JSON.parse(text) : {};
+        } catch {
+          fail(400, 'Geçersiz JSON.');
+        }
+        if (typeof body !== 'object' || body === null || Array.isArray(body)) fail(400, 'Geçersiz istek.');
+      }
+      return await handler({req: request, env, params, body, user: await currentUser(env, request)});
+    }
+    return json({error: 'Bulunamadı.'}, 404);
+  } catch (e) {
+    if (e instanceof HttpError) return json({error: e.message}, e.status);
+    console.error(e);
+    return json({error: 'Beklenmeyen bir hata oldu. Lütfen tekrar deneyin.'}, 500);
+  }
+};

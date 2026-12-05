@@ -101,7 +101,7 @@ writeFileSync(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${ssr.ROUTES.map(entry).join('\n')}\n</urlset>\n`,
 );
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /panel\nDisallow: /api/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 
 rmSync(resolve('dist-ssr'), {recursive: true, force: true});
 const en = ssr.ROUTES.filter((r) => r.lang === 'en').length;
