@@ -1,0 +1,78 @@
+{
+  "number": 50,
+  "slug": "site-yayin-kontrol",
+  "commentWord": "YAYIN",
+  "date": "2026-12-06",
+  "category": "Web & SEO",
+  "title": "Web siteni yayınladıktan sonra yapman gereken 10 ücretsiz adım",
+  "excerpt": "Google Search Console, Bing Webmaster Tools, GA4, PageSpeed Insights ve yayın sonrası kontrol listesi.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Hızlı kontrol listesi"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Google Search Console kur ve alan adını doğrula.",
+        "sitemap.xml site haritanı Search Console üzerinden gönder.",
+        "Bing Webmaster Tools'a Search Console'dan tek tıkla aktar (Bing ve Copilot aramaları için).",
+        "siteadresin.com/robots.txt adresini aç; yanlışlıkla Disallow: / kalmadığından emin ol.",
+        "Google Analytics 4 (GA4) kurup trafik kaynaklarını ölçmeye başla.",
+        "Fiziksel veya yerel hizmet işletmen varsa Google İşletme Profilini ücretsiz aç.",
+        "Her sayfaya kendine özgü başlık (title) ve açıklama (meta description) ekle.",
+        "Masaüstü önizlemeye güvenme; siteni gerçek telefonda açıp tek tek test et.",
+        "PageSpeed Insights üzerinden mobil ve masaüstü hızını ölç.",
+        "Google Haritalar, Trustpilot, G2 gibi sektöre uygun değerlendirme sitelerinde listelen."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Resmî ücretsiz araç linkleri"
+    },
+    {
+      "type": "link",
+      "label": "Google Search Console",
+      "url": "https://search.google.com/search-console/about",
+      "note": "Ücretsiz · Dizin, arama sorguları ve sitemap.xml gönderimi"
+    },
+    {
+      "type": "link",
+      "label": "Bing Webmaster Tools",
+      "url": "https://www.bing.com/webmasters/about",
+      "note": "Ücretsiz · GSC'den tek tıkla içe aktarım, Bing & Copilot aramaları"
+    },
+    {
+      "type": "link",
+      "label": "Google Analytics 4 (GA4)",
+      "url": "https://marketingplatform.google.com/about/analytics/",
+      "note": "Standart GA4 ücretsiz · Kurumsal GA360 ücretli"
+    },
+    {
+      "type": "link",
+      "label": "Google İşletme Profili",
+      "url": "https://business.google.com/tr/business-profile/",
+      "note": "Ücretsiz · Google Arama ve Haritalar görünürlüğü"
+    },
+    {
+      "type": "link",
+      "label": "PageSpeed Insights",
+      "url": "https://pagespeed.web.dev/",
+      "note": "Ücretsiz · Mobil/masaüstü hız, Core Web Vitals ve temel SEO testi"
+    },
+    {
+      "type": "h2",
+      "text": "Örnek temiz robots.txt"
+    },
+    {
+      "type": "prompt",
+      "label": "Temel robots.txt şablonu",
+      "tool": "siteadresin.com/robots.txt",
+      "text": "User-agent: *\nAllow: /\n\nSitemap: https://siteadresin.com/sitemap.xml"
+    },
+    {
+      "type": "tip",
+      "text": "Bing Webmaster Tools, Google Search Console hesabından birkaç tıkla doğrudan aktarım destekler; aynı doğrulamayı iki kez yapmak zorunda kalmazsın."
+    }
+  ]
+}
