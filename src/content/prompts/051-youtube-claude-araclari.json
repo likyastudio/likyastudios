@@ -1,0 +1,135 @@
+{
+  "number": 51,
+  "slug": "youtube-claude-araclari",
+  "commentWord": "KANAL",
+  "date": "2026-12-07",
+  "category": "GitHub keşfi",
+  "title": "YouTube için Claude Code'a bağlanan 5 ücretsiz GitHub aracı",
+  "excerpt": "Rakip izlenme analizi, transkriptten kanca çözme, otomatik Shorts kesimi, sessizlik silme ve tek komutla kanal denetimi için kurulum ve hazır Türkçe promptlar.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Aşağıdaki 5 araç ve skill GitHub'da ücretsiz açık kaynak olarak yayınlanıyor. Bunları Claude Code içinde çalıştırmak için ücretli bir Claude planı ile bilgisayarında Node.js, Python ve Git kurulu olması gerekir."
+    },
+    {
+      "type": "tip",
+      "text": "Güvenlik notu: Üçüncü taraf açık kaynak depoları kurmadan önce Claude Code'a depoyu inceletip bilgisayarda neye eriştiğini sor. API anahtarlarını ve hesap bilgilerini hiçbir yerde paylaşma."
+    },
+    {
+      "type": "h2",
+      "text": "1. yt-dlp — Rakibin tüm videolarını izlenme tablosuna dök"
+    },
+    {
+      "type": "p",
+      "text": "API anahtarı istemeden bir kanalın bütün videolarını başlık, izlenme, süre ve yükleme tarihiyle çeker."
+    },
+    {
+      "type": "link",
+      "label": "GitHub: yt-dlp/yt-dlp",
+      "url": "https://github.com/yt-dlp/yt-dlp",
+      "note": "Ücretsiz · Unlicense"
+    },
+    {
+      "type": "prompt",
+      "label": "Kurulum ve kullanım promptu",
+      "tool": "Claude Code",
+      "text": "pip install yt-dlp\n\nyt-dlp kullanarak [KANAL LİNKİ] kanalının bütün videolarını başlık, izlenme, yükleme tarihi ve süreyle çek. İzlenmeye göre sıralı bir Excel dosyası yap ve en çok izlenen 10 videonun ortak noktasını yaz."
+    },
+    {
+      "type": "h2",
+      "text": "2. YouTube Transcript MCP — Tutmuş videoların kanca yapısını çöz"
+    },
+    {
+      "type": "p",
+      "text": "Herhangi bir YouTube videosunun transkriptini Claude'a getirir; kanca uzunluğunu ve bölüm akışını çıkarmanı sağlar."
+    },
+    {
+      "type": "link",
+      "label": "GitHub: kimtaeyoon83/mcp-server-youtube-transcript",
+      "url": "https://github.com/kimtaeyoon83/mcp-server-youtube-transcript",
+      "note": "Ücretsiz · MIT"
+    },
+    {
+      "type": "prompt",
+      "label": "Kurulum ve kullanım promptu",
+      "tool": "Claude Code",
+      "text": "claude mcp add youtube-transcript -- npx -y @kimtaeyoon83/mcp-server-youtube-transcript\n\nŞu 3 videonun transkriptini çek: [LİNKLER]\nKancanın uzunluğunu, bölüm bölüm yapıyı, ne sıklıkla yeni bir şey geldiğini ve bu videoların neden izlendiğini çıkar. Sonra bunu [BENİM KONUM] için bir şablona çevir. Cümlelerini kopyalama, sadece yapıyı istiyorum."
+    },
+    {
+      "type": "h2",
+      "text": "3. Clipify — Uzun videodan yüz takipli otomatik Shorts"
+    },
+    {
+      "type": "p",
+      "text": "Uzun bir videodaki en güçlü anları bulur, 60 saniyenin altına keser, yüz takibiyle 9:16 dikey formata çevirir ve altyazı ekler."
+    },
+    {
+      "type": "link",
+      "label": "GitHub: louisedesadeleer/clipify",
+      "url": "https://github.com/louisedesadeleer/clipify",
+      "note": "Ücretsiz · MIT"
+    },
+    {
+      "type": "prompt",
+      "label": "Kurulum ve kullanım promptu",
+      "tool": "Claude Code",
+      "text": "https://github.com/louisedesadeleer/clipify adresindeki skill'i incele, güvenli mi söyle ve onaylarsam ~/.claude/skills klasörüme kur.\n\n[VİDEO DOSYASI] üzerinde clipify'ı kullan. Tek başına Shorts olabilecek en güçlü 5 anı bul, her birini 60 saniyenin altına kes, yüz takibiyle 9:16'ya çevir, kalın altyazı göm. Her biri için neden seçtiğini söyle ve bir başlık öner."
+    },
+    {
+      "type": "h2",
+      "text": "4. Auto-Editor — Sessizlik ve boşlukları saniyeler içinde sil"
+    },
+    {
+      "type": "p",
+      "text": "Tek çekim ham kayıtlardaki nefes ve duraklama boşluklarını otomatik tespit edip temizler."
+    },
+    {
+      "type": "link",
+      "label": "GitHub: WyattBlue/auto-editor",
+      "url": "https://github.com/WyattBlue/auto-editor",
+      "note": "Ücretsiz · Unlicense"
+    },
+    {
+      "type": "prompt",
+      "label": "Kurulum ve kullanım promptu",
+      "tool": "Claude Code",
+      "text": "pip install auto-editor\n\nauto-editor ile [DOSYA ADI] kaydımdaki 0,6 saniyeden uzun sessizlikleri kes ama kesimler zıplamasın diye kısa bir pay bırak. Önce ne kadar süre kısalacağını söyle, onaylarsam orijinalin yanına yeni dosya olarak kaydet."
+    },
+    {
+      "type": "h2",
+      "text": "5. Claude YouTube — Tek komutta kanal ve kapak denetimi"
+    },
+    {
+      "type": "p",
+      "text": "Kanal denetimi, video SEO'su, izlenme süresi odaklı metin, kapak ve Shorts kontrollerini tek skill altında toplar."
+    },
+    {
+      "type": "link",
+      "label": "GitHub: AgriciDaniel/claude-youtube",
+      "url": "https://github.com/AgriciDaniel/claude-youtube",
+      "note": "Ücretsiz · MIT"
+    },
+    {
+      "type": "prompt",
+      "label": "Kurulum ve kullanım promptu",
+      "tool": "Claude Code",
+      "text": "git clone https://github.com/AgriciDaniel/claude-youtube.git\ncp -r claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube\n\n/youtube audit"
+    },
+    {
+      "type": "h2",
+      "text": "Bonus · Tek videoyu her platforma ve medya kitine çevir"
+    },
+    {
+      "type": "link",
+      "label": "GitHub: mohitagw15856/pm-claude-skills",
+      "url": "https://github.com/mohitagw15856/pm-claude-skills",
+      "note": "Ücretsiz · MIT · IG karusel, X dizisi, LinkedIn ve sponsor medya kiti"
+    },
+    {
+      "type": "prompt",
+      "label": "İçerik dönüştürme promptu",
+      "tool": "Claude Code",
+      "text": "/plugin marketplace add mohitagw15856/pm-claude-skills\n/plugin install pm-creator@pm-claude-skills\n\nBu YouTube videomun transkriptini bir Instagram karuseline (8 slayt), bir X dizisine (6-8 gönderi) ve bir LinkedIn yazısına çevir. Benim ağzımdan yaz, her birini videoya yönlendiren bir cümleyle bitir: [VİDEO LİNKİ]"
+    }
+  ]
+}
