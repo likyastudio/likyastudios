@@ -1,0 +1,26 @@
+{
+  "number": 54,
+  "slug": "chatgpt-wallet-alisveris",
+  "commentWord": "ÖDEME",
+  "date": "2026-12-08",
+  "category": "Yapay zekâ",
+  "title": "ChatGPT Wallet: yapay zekâya ödeme yetkisi vermeden önce kontrol listesi",
+  "excerpt": "ChatGPT artık senin adına alışveriş yapabiliyor, şimdilik yalnızca ABD'de. Yapay zekâya ödeme yetkisi vermeden önce bakman gerekenler.",
+  "blocks": [
+    { "type": "h2", "text": "Kısa bilgi" },
+    { "type": "p", "text": "OpenAI, 13 Kasım'da ChatGPT Wallet'ı tanıttı: ne istediğini söylüyorsun, ürünü bulup senin adına satın alıyor. Ödemeden önce satıcıyı, ürünleri, toplamı ve kartı kontrol edip Face ID ya da Touch ID ile onaylıyorsun; OpenAI'ye göre kart bilgisi asistandan ve mağazadan gizli kalıyor. Şimdilik yalnızca ABD'de, ABD kartı ve ABD fatura adresi olan Plus ve Pro kullanıcılarına açık. Türkiye için bir tarih açıklanmadı." },
+    { "type": "link", "label": "ChatGPT sürüm notları (OpenAI)", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", "note": "İngilizce" },
+    { "type": "h2", "text": "Ödeme yetkisi vermeden önce kontrol listesi" },
+    { "type": "steps", "items": [
+      "Ana kartını değil, tek seferlik ya da sanal bir kart kullan.",
+      "Kartın limitini sipariş tutarının biraz üzerinde tut.",
+      "Onay ekranında satıcıyı, ürünleri ve toplam tutarı satır satır oku.",
+      "Beklemediğin bir ürün, adet ya da kargo ücreti görürsen onaylama.",
+      "Siparişten sonra banka bildirimini ve sipariş e-postasını kontrol et."
+    ] },
+    { "type": "h2", "text": "Alışveriş öncesi asistana sor" },
+    { "type": "prompt", "label": "Sipariş kontrolü", "text": "Bu siparişi benim yerime vermeden önce bana şunları listele: satıcı, ürün adı, adet, birim fiyat, kargo ve toplam tutar. İade ve değişim koşullarını da tek cümleyle yaz. Emin olmadığın bir bilgi varsa açıkça söyle." },
+    { "type": "prompt", "label": "Bütçe sınırı", "text": "Bu alışveriş için bütçem en fazla [tutar] TL/dolar. Bu tutarın üstündeki hiçbir seçeneği önerme ve benden onay almadan sipariş verme." },
+    { "type": "tip", "text": "Özellik Türkiye'de henüz yok. Başka sitelerde 'ChatGPT Wallet' adıyla ücretli abonelik ya da kart bilgisi isteyen sayfalara dikkat et; resmî duyuru yalnızca OpenAI'nin kendi sayfalarında yapılır." }
+  ]
+}

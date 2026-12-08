@@ -1,0 +1,29 @@
+{
+  "number": 53,
+  "slug": "google-adini-kaldir",
+  "commentWord": "KALDIR",
+  "date": "2026-12-08",
+  "category": "Güvenlik",
+  "title": "Google'da adını arat: telefon numaranı ve adresini sonuçlardan kaldır",
+  "excerpt": "Google'ın 'Sizinle ilgili sonuçlar' aracıyla kişisel bilgilerini arama sonuçlarından nasıl kaldırtırsın; araç yoksa kullanacağın form.",
+  "blocks": [
+    { "type": "h2", "text": "Kısa bilgi" },
+    { "type": "p", "text": "Google'ın 'Sizinle ilgili sonuçlar' aracı, telefon numaran, ev adresin ya da e-postan gibi bilgilerin arama sonuçlarında çıkıp çıkmadığını gösterir ve kaldırma isteği göndermeni sağlar. Araç bilgiyi yalnızca Google Arama sonuçlarından kaldırır; bilgi, yayınlandığı sitede durmaya devam eder." },
+    { "type": "link", "label": "Google Yardım: Sizinle ilgili sonuçlar", "url": "https://support.google.com/websearch/answer/12719076?hl=tr", "note": "Türkçe" },
+    { "type": "h2", "text": "Adımlar" },
+    { "type": "steps", "items": [
+      "Telefonda Google uygulamasını aç ve profil fotoğrafına dokun.",
+      "Menüden 'Sizinle ilgili sonuçlar'ı aç.",
+      "'Başlayın'a bas; adını ve görmek istediğin iletişim bilgilerini ekle.",
+      "Çıkan sonuçlar 'İncelenecekler' sekmesinde listelenir.",
+      "Bir sonucu seç ve 'Kaldırma isteğinde bulun'a dokun; Google isteği inceler."
+    ] },
+    { "type": "h2", "text": "Menüde seçenek yoksa" },
+    { "type": "p", "text": "Özellik hesabında ya da bölgende görünmüyorsa Google'ın kaldırma formunu kullanabilirsin." },
+    { "type": "link", "label": "Google içerik kaldırma formu", "url": "https://support.google.com/websearch/contact/content_removal_form", "note": "Gizli bilgiler için başvuru" },
+    { "type": "h2", "text": "Tamamen silinsin istiyorsan" },
+    { "type": "p", "text": "Bilgi hâlâ yayınlandığı sitede duruyorsa site sahibine yazıp kaldırmasını iste. Ekran görüntüsü ve sayfa adresiyle kısa bir mesaj çoğu zaman yeterli olur." },
+    { "type": "prompt", "label": "Site sahibine mesaj", "text": "Merhaba, [site adresi] sayfanızda adım, soyadım ve [telefon numaram / adresim] yayınlanıyor. Bu bilgilerin sayfadan kaldırılmasını rica ediyorum. Yayın için iznim yoktur. Gereğini yapmanız için teşekkür ederim." },
+    { "type": "tip", "text": "Kaldırma isteği için Google'a verdiğin bilgiler yalnızca bu işlem içindir. Başka biri adına başvuru yapma ve kimlik bilgilerini üçüncü kişilere gönderme." }
+  ]
+}

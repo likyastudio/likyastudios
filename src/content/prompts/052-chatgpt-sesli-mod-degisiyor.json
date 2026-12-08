@@ -1,0 +1,25 @@
+{
+  "number": 52,
+  "slug": "chatgpt-sesli-mod-degisiyor",
+  "commentWord": "SESLİ",
+  "date": "2026-12-08",
+  "category": "Yapay zekâ",
+  "title": "ChatGPT'nin eski sesli modları kapanıyor: GPT-Live için hazır sesli komutlar",
+  "excerpt": "OpenAI Standart ve Gelişmiş sesli modu 11 Aralık'ta emekliye ayırıyor. Ne değişiyor ve GPT-Live ile konuşurken işine yarayacak komutlar.",
+  "blocks": [
+    { "type": "h2", "text": "Kısa bilgi" },
+    { "type": "p", "text": "OpenAI'nin ChatGPT sürüm notlarına göre Standart ve Gelişmiş sesli mod 11 Aralık'ta kapanıyor; yerini GPT-Live alıyor. Şirket, sesi kullananların neredeyse hepsinin zaten GPT-Live'a geçtiğini söylüyor. Tek istisna canlı görüntü ve ekran paylaşımı: GPT-Live bu özelliği kazanana kadar bunlar Gelişmiş sesle çalışmaya devam ediyor. Ayrıntılar zamanla değişebilir; güncel durum için sürüm notlarına bak." },
+    { "type": "link", "label": "ChatGPT sürüm notları (OpenAI)", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", "note": "İngilizce" },
+    { "type": "h2", "text": "Sesli sohbeti nasıl denersin?" },
+    { "type": "steps", "items": [
+      "ChatGPT uygulamasını aç ve sohbet kutusundaki ses simgesine dokun.",
+      "Komutu yüksek sesle, normal konuşur gibi söyle.",
+      "Sözünü kesebilirsin; yanıt uzun gelirse \"daha kısa söyle\" demen yeterli."
+    ] },
+    { "type": "h2", "text": "Hazır sesli komutlar" },
+    { "type": "prompt", "label": "Yabancı dil pratiği", "text": "Benimle İngilizce konuş. Gündelik bir konuda sohbet edelim. Hata yaptığımda konuşmayı bölme, sohbetin sonunda yaptığım hataları Türkçe açıklayarak düzelt." },
+    { "type": "prompt", "label": "Mülakat provası", "text": "Bir işe alım uzmanı gibi davran. Bana tek tek mülakat soruları sor, cevap verdikten sonra kısa ve dürüst geri bildirim ver." },
+    { "type": "prompt", "label": "Yolda özet", "text": "Bana bugünkü işlerimi planlamama yardım et. Önce kaç işim olduğunu sor, sonra her biri için süreyi birlikte belirleyip sıralı bir plan söyle." },
+    { "type": "tip", "text": "Sesli sohbette banka bilgisi, şifre ya da TC kimlik numarası söyleme. Kalabalık yerde konuşurken kulaklık kullan." }
+  ]
+}
