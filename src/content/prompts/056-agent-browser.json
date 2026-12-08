@@ -1,0 +1,59 @@
+{
+  "number": 56,
+  "slug": "agent-browser",
+  "commentWord": "TIKLA",
+  "date": "2026-12-08",
+  "category": "GitHub keşfi",
+  "title": "agent-browser: Yapay zekâ ajanları için ücretsiz Rust tarayıcı aracı",
+  "excerpt": "Vercel Labs'in geliştirdiği, ekran görüntüsü yerine erişilebilirlik ağacıyla çalışan açık kaynak tarayıcı otomasyon CLI'ı ve Claude skilli.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Kısa bilgi"
+    },
+    {
+      "type": "p",
+      "text": "agent-browser, Vercel Labs tarafından Apache-2.0 lisansıyla yayınlanan ve Chrome/Chromium tarayıcısını CDP üzerinden yöneten Rust tabanlı bir komut satırı aracıdır. Sayfayı piksel piksel taramak yerine erişilebilirlik ağacını (snapshot -i) çıkarır ve her düğmeye @e1, @e2 gibi kısa referanslar verir. Böylece ajanlar çok daha az token harcayarak tıklar, form doldurur ve veri çeker."
+    },
+    {
+      "type": "link",
+      "label": "GitHub: vercel-labs/agent-browser",
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "note": "Ücretsiz · Apache-2.0 · 55.8k+ yıldız"
+    },
+    {
+      "type": "h2",
+      "text": "Kurulum adımları"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Bilgisayarında Node.js kurulu olsun.",
+        "Terminalde aracı global olarak kur ve tarayıcı ikilisini indir.",
+        "İstersen Claude Code'a skill veya MCP sunucusu olarak bağla."
+      ]
+    },
+    {
+      "type": "prompt",
+      "label": "Terminal kurulumu",
+      "tool": "Terminal",
+      "text": "npm install -g agent-browser\nagent-browser install"
+    },
+    {
+      "type": "prompt",
+      "label": "Claude Code skill ve MCP bağlantısı",
+      "tool": "Terminal / Claude Code",
+      "text": "npx skills add vercel-labs/agent-browser\n\n# MCP sunucusu olarak çalıştırmak için:\nagent-browser mcp"
+    },
+    {
+      "type": "prompt",
+      "label": "Örnek temel kullanım",
+      "tool": "Terminal",
+      "text": "agent-browser open https://example.com\nagent-browser snapshot -i\nagent-browser click @e1"
+    },
+    {
+      "type": "tip",
+      "text": "Güvenlik notu: Otomatik tarayıcı ajanlarını banka, e-Devlet veya şifre kayıtlı kişisel hesaplarında gözetimsiz çalıştırma; mümkünse ayrı bir test profili kullan."
+    }
+  ]
+}

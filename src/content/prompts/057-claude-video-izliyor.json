@@ -1,0 +1,58 @@
+{
+  "number": 57,
+  "slug": "claude-video-izliyor",
+  "commentWord": "İZLE",
+  "date": "2026-12-09",
+  "publishAt": "2026-12-09T18:00:00+03:00",
+  "category": "Yapay zekâ",
+  "title": "Claude Code ile video analiz eden 2 ücretsiz açık kaynak eklenti",
+  "excerpt": "Claude doğrudan video dosyası oynatamıyor; ancak açık kaynak eklentilerle kareleri ve sesi çıkarıp videoyu sahne sahne analiz edebiliyor.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Kısa bilgi"
+    },
+    {
+      "type": "p",
+      "text": "Claude (claude.ai ve API) doğrudan video dosyası kabul etmez; görsel (claude.ai'da mesaj başına 20 görsel, en fazla 10 MB; API'de 600'e kadar) ve PDF işler. Aşağıdaki iki ücretsiz MIT lisanslı eklenti, yt-dlp ve FFmpeg ile videodan kareleri ve ses dökümünü çıkarıp Claude Code'a verir; böylece uzun videoları zaman damgalı olarak özetleyebilir, hata ayıklayabilir veya içerik analizi yapabilirsin."
+    },
+    {
+      "type": "link",
+      "label": "GitHub: bradautomates/claude-video",
+      "url": "https://github.com/bradautomates/claude-video",
+      "note": "Ücretsiz · MIT · /watch komutu"
+    },
+    {
+      "type": "link",
+      "label": "GitHub: jordanrendric/claude-video-vision",
+      "url": "https://github.com/jordanrendric/claude-video-vision",
+      "note": "Ücretsiz · MIT · /watch-video komutu · 1.6k+ yıldız"
+    },
+    {
+      "type": "h2",
+      "text": "Gereksinimler"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Claude Code kullanmak için en az Claude Pro (aylık 20 dolar, yıllıkta aylık 17 dolar) veya API hesabı gerekir.",
+        "Bilgisayarında FFmpeg ve yt-dlp kurulu olmalıdır.",
+        "Ses transkripsiyonu için eklentinin desteklediği yerel Whisper veya tercih ettiğin transkripsiyon sağlayıcısını ayarlayabilirsin."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Örnek analiz promptu"
+    },
+    {
+      "type": "prompt",
+      "label": "Video kanca ve akış analizi",
+      "tool": "Claude Code",
+      "text": "Bu videoyu kare kare ve ses dökümüyle incele. İlk 3 saniyedeki kancayı, sahne geçiş ritmini, ekrandaki metin yerleşimini ve izleyiciyi tutan 3 temel noktayı zaman damgalarıyla listele."
+    },
+    {
+      "type": "tip",
+      "text": "Eklentilerin kendisi tamamen ücretsiz ve açık kaynak (MIT). Kurulumdan önce GitHub deposundaki README dosyasını ve izinleri kontrol etmeyi unutma."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "number": 58,
+  "slug": "claude-fiyat",
+  "commentWord": "FİYAT",
+  "date": "2026-12-10",
+  "publishAt": "2026-12-10T18:00:00+03:00",
+  "category": "Yapay zekâ",
+  "title": "Claude Türkiye fiyatları (Aralık 2026): Web ile App Store farkı",
+  "excerpt": "Claude Pro'yu Türkiye'de App Store üzerinden sabit TL fiyatıyla almak web faturalandırmasına göre avantaj sağlarken, Max ve Ultra planlarda tablo tam tersine dönüyor.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Aralık 2026 güncel fiyat karşılaştırması"
+    },
+    {
+      "type": "p",
+      "text": "Claude'un resmî web fiyatlarına Türkiye'de yaklaşık %20 KDV eklendiği için aylık Pro plan 20 dolar yerine 24 dolara (~1.220 TL) çıkıyor. Buna karşılık Türkiye App Store'da sabit TL fiyatlandırması uygulandığı için plan bazında ciddi farklar oluşuyor:"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Claude Pro: Web (KDV dahil) 24 $/ay (~1.220 TL) · Yıllık web 200 $/yıl (KDV hariç aylık 16,67 $) · Türkiye App Store 999,99 TL/ay (yıllık 11.999,99 TL) → Pro'da App Store daha ucuz.",
+        "Claude Max: Resmî web 100 $/ay (KDV hariç) · Türkiye App Store 6.999,99 TL/ay → Max'te web belirgin biçimde daha avantajlı.",
+        "Claude Ultra (eski Max 20x): Resmî web 200 $/ay (KDV hariç) · Türkiye App Store 12.999,99 TL/ay → Ultra'da App Store komisyonu nedeniyle web çok daha ucuz."
+      ]
+    },
+    {
+      "type": "link",
+      "label": "Resmî Claude Fiyatlandırma",
+      "url": "https://claude.com/pricing",
+      "note": "Anthropic resmî sayfası"
+    },
+    {
+      "type": "link",
+      "label": "Claude Türkiye Fiyat Özeti (Whizi)",
+      "url": "https://whizi.io/tr/resources/claude-pricing/",
+      "note": "Türkçe karşılaştırma"
+    },
+    {
+      "type": "h2",
+      "text": "Hangi planı nereden almalı?"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Yalnızca Claude Pro alacaksan ve aylık ödeyeceksen: Türkiye App Store (999,99 TL/ay) kur ve KDV sonrası web fiyatına göre daha avantajlı.",
+        "Claude Pro'yu yıllık almayı düşünüyorsan: Satın almadan önce güncel kur üzerinden yıllık web (200 $ + KDV) ile App Store yıllık (11.999,99 TL) tutarını karşılaştır.",
+        "Claude Max veya Ultra kullanacaksan: App Store yerine doğrudan claude.com web sitesinden abone ol; App Store komisyonu nedeniyle %30'dan fazla fark ödersin."
+      ]
+    },
+    {
+      "type": "tip",
+      "text": "Fiyatlar ve döviz kurları (Aralık 2026 verileri; 1 USD ≈ 50,90 TL) zamanla değişebilir. Ödeme yapmadan önce hem claude.com/pricing ekranını hem de iOS App Store abonelik tutarını mutlaka kontrol et."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "number": 55,
+  "slug": "replica-skill",
+  "commentWord": "REPLİKA",
+  "date": "2026-12-07",
+  "category": "GitHub keşfi",
+  "title": "replica-skill: Claude Code için 11 ücretsiz uygulama analiz ve üretim skilli",
+  "excerpt": "Bir uygulamanın ekran yapısını ve tasarım dilini analiz edip sıfırdan clean-room proje kurmayı kolaylaştıran açık kaynak Claude Code eklentisi.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Kısa bilgi"
+    },
+    {
+      "type": "p",
+      "text": "replica-skill, GitHub'da MIT lisansıyla ücretsiz paylaşılan 11 parçalık bir Claude Code skill paketidir. Mevcut bir uygulamanın kullanıcı akışlarını ve arayüz düzenini inceleyip kendi markanla sıfırdan (clean-room) çalışan bir web uygulaması kurmana, test etmene ve yayına hazırlamana yardımcı olur. Harici bir API anahtarı gerektirmez; yalnızca Claude Code kurulu olması yeterlidir."
+    },
+    {
+      "type": "link",
+      "label": "GitHub: Jakeschincariol/replica-skill",
+      "url": "https://github.com/Jakeschincariol/replica-skill",
+      "note": "Ücretsiz · MIT lisansı"
+    },
+    {
+      "type": "link",
+      "label": "11 Skill Rehberi (ExplainX)",
+      "url": "https://explainx.ai/blog/replica-skill-eleven-claude-skills-clone-any-app-recon-entrepreneur-guide-2026",
+      "note": "İngilizce"
+    },
+    {
+      "type": "h2",
+      "text": "Paketteki 11 skill"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "recon ve architect: Hedef uygulamanın ekran akışını ve mimarisini çıkarır.",
+        "design, build ve backend: Arayüz bileşenlerini, ön yüzü ve arka uç yapısını kurar.",
+        "test, diff ve parity: Görsel fark (imgdiff.py) ve işlev eşitliği (parity.py) kontrolü yapar.",
+        "entrepreneur, brand, launch ve deploy: Konumlandırma, marka dili, lansman ve yayın adımlarını hazırlar."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Claude Code kurulum komutları"
+    },
+    {
+      "type": "prompt",
+      "label": "Eklentiyi Claude Code'a ekle",
+      "tool": "Claude Code",
+      "text": "/plugin marketplace add Jakeschincariol/replica-skill\n/plugin install replica-skill@replica-skill"
+    },
+    {
+      "type": "prompt",
+      "label": "Örnek başlangıç komutu",
+      "tool": "Claude Code",
+      "text": "Şu uygulamanın temel kullanıcı akışını analiz et ama birebir kopyalama; benim markam ve Türkçe arayüzüm için sıfırdan sade bir MVP mimarisi çıkar."
+    },
+    {
+      "type": "tip",
+      "text": "Etik ve telif notu: Başka bir ürünün logosunu, metinlerini veya kodunu birebir kopyalamak yerine yalnızca kullanıcı deneyimi desenlerinden ilham alıp kendi özgün markanı ve içeriğini üret."
+    }
+  ]
+}
