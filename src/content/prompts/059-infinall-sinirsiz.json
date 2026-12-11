@@ -1,0 +1,59 @@
+{
+  "number": 59,
+  "slug": "infinall-sinirsiz",
+  "commentWord": "SINIRSIZ",
+  "date": "2026-12-11",
+  "publishAt": "2026-12-13T18:00:00+03:00",
+  "category": "Yapay zekâ",
+  "title": "Infinall AI yıl sonu kampanyası: 0 krediyle açılan Claude, video ve görsel modelleri",
+  "excerpt": "Infinall AI'ın ücretsiz ($0, kredi kartı gerekmez) planında yıl sonu kampanyasıyla 0 krediyle kullanılabilen sohbet, video ve görsel modellerinin doğrulanmış listesi.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Kısa bilgi"
+    },
+    {
+      "type": "p",
+      "text": "Infinall AI, yıl sonu kampanyası kapsamında ücretsiz ($0, kredi kartı istemeyen) planda sohbet, video ve görsel üretimini 0 krediyle sınırsız açtı. Normalde Pro planı aylık 30 dolar (veya yıllık 299 dolar) olan platformda, kampanya süresince kayıt olup kart girmeden deneme yapılabiliyor. Sitede sabit bir bitiş tarihi yazmadığı için kampanya her an sona erebilir."
+    },
+    {
+      "type": "link",
+      "label": "Infinall AI (Resmî Site)",
+      "url": "https://infinall.ai/",
+      "note": "Ücretsiz kayıt · Kart gerekmez"
+    },
+    {
+      "type": "link",
+      "label": "Infinall AI Fiyatlandırma ve Plan Detayları",
+      "url": "https://infinall.ai/pricing",
+      "note": "Güncel kampanya durumu"
+    },
+    {
+      "type": "h2",
+      "text": "Ücretsiz (0 kredi) açılan modeller"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Sohbet (Sınırsız): Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, GPT-6.2 Astra, GPT-6.2 Sol, GLM 5.3 ve ücretsiz 3'lü Model Council.",
+        "Video (Sınırsız · 4K sesli çıktı): Kling V3 Pro, LTX 2.5 Pro, MiniMax H3 Max ve MiniMax H3 Max Turbo.",
+        "Video (Kredili / Pro): Veo 3.1 ve Seedance 2.5 kredili planda yer alır.",
+        "Görsel (Sınırsız): GPT Image 2, GPT Image 1.5, GPT Image 2.5 Flare ve FLUX 2 Pro."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Hemen denemek için örnek prompt"
+    },
+    {
+      "type": "prompt",
+      "label": "Model Council ile karşılaştırmalı yanıt al",
+      "tool": "Infinall Chat → Model Council",
+      "text": "Bana [KONUN] için 30 saniyelik, ilk 3 saniyede dikkat çeken, klişesiz ve doğrulanabilir verilere dayanan bir kısa video senaryosu yaz. En güçlü kancayı neden seçtiğini 2 maddede açıkla."
+    },
+    {
+      "type": "tip",
+      "text": "Kampanyada sabit bir bitiş tarihi belirtilmediği için modellerin yanındaki 'Unlimited / 0 credits' etiketini üretim öncesi kontrol et. Kişisel veya hassas verilerini ücretsiz yapay zekâ araçlarına girme."
+    }
+  ]
+}
