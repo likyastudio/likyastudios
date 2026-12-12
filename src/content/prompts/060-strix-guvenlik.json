@@ -1,0 +1,60 @@
+{
+  "number": 60,
+  "slug": "strix-guvenlik",
+  "commentWord": "KALKAN",
+  "date": "2026-12-12",
+  "publishAt": "2026-12-17",
+  "category": "GitHub keşfi",
+  "title": "Strix: Yayın öncesi siteni test eden açık kaynak yapay zekâ güvenlik aracı",
+  "excerpt": "GitHub'da 80.100+ yıldızlı açık kaynak Strix (usestrix/strix) kurulum komutu, maliyet detayı ve yayın öncesi 5 maddelik güvenlik kontrol listesi.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Kısa bilgi"
+    },
+    {
+      "type": "p",
+      "text": "Strix (usestrix/strix), Apache-2.0 lisansıyla ücretsiz paylaşılan otonom bir yapay zekâ güvenlik testi (pentest) aracıdır. Yapay zekâ ajanları siteni gerçek bir saldırgan gibi deneyerek giriş ekranını atlatma, veritabanına sızma (SQLi) ve başkasının verisini görme (IDOR) gibi açıkları arar; bulduğunda çalışan kanıt (PoC) ve düzeltme önerisi sunar. Aracın kendisi tamamen ücretsizdir, yalnızca bağladığın yapay zekâ modelinin API kullanım ücreti vardır."
+    },
+    {
+      "type": "link",
+      "label": "GitHub: usestrix/strix",
+      "url": "https://github.com/usestrix/strix",
+      "note": "Ücretsiz · Apache-2.0 · 80.100+ yıldız"
+    },
+    {
+      "type": "link",
+      "label": "Strix Resmî Dokümantasyon",
+      "url": "https://docs.strix.ai",
+      "note": "Kurulum ve model ayarları"
+    },
+    {
+      "type": "h2",
+      "text": "Kurulum komutu"
+    },
+    {
+      "type": "prompt",
+      "label": "Strix CLI kurulumu (pipx)",
+      "tool": "Terminal",
+      "text": "pipx install strix-agent\n\n# Kurulum sonrası kendi test ortamında çalıştırmak için:\nstrix --target https://kendi-test-siten.com"
+    },
+    {
+      "type": "h2",
+      "text": "Yayın öncesi 5 maddelik güvenlik kontrol listesi"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "API anahtarlarını, veritabanı şifrelerini ve servis hesaplarını asla istemci koduna veya herkese açık GitHub reposuna koyma.",
+        "Veritabanı tablolarında satır düzeyi güvenlik (RLS) ve sunucu tarafı yetki kontrolü (başkasının kaydına ID değiştirerek erişilememeli) ekle.",
+        "Giriş, şifre sıfırlama ve form uç noktalarında hız sınırlaması (rate limit) ve sunucu doğrulaması kullan.",
+        "Canlıya almadan önce Strix veya benzeri bir tarayıcıyı yalnızca kendi test/staging ortamında çalıştır.",
+        "Ödeme, yönetici paneli veya hassas veri içeren sistemlerde otomatik araçlara ek olarak bağımsız güvenlik incelemesi yaptır."
+      ]
+    },
+    {
+      "type": "tip",
+      "text": "Yasal uyarı: Strix'i yalnızca sahibi olduğun veya yazılı iznin bulunan sistemlerde çalıştır. İzinsiz başka web sitelerini taramak suçtur."
+    }
+  ]
+}
