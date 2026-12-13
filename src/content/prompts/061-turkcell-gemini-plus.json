@@ -1,0 +1,53 @@
+{
+  "number": 61,
+  "slug": "turkcell-gemini-plus",
+  "commentWord": "PLUS",
+  "date": "2026-12-13",
+  "category": "GitHub keşfi",
+  "title": "Turkcell ile 6 Ay Ücretsiz Google AI Plus (Gemini Plus) Kampanyası",
+  "excerpt": "Turkcell hattınla normalde aylık 199,99 TL olan Google AI Plus paketini 6 ay boyunca ücretsiz aktif et; yüksek limitli Gemini, Gmail/Takvim/Meet entegrasyonu, Gemini Notebook, Google Flow ve 400 GB depolama kazan.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "6 Ay Boyunca Ücretsiz Neler Dahil?"
+    },
+    {
+      "type": "p",
+      "text": "Turkcell müşterileri, normalde aylık 199,99 TL (6 ayda yaklaşık 1.200 TL) olan Google AI Plus paketini 9 Aralık 2027 tarihine kadar 6 ay boyunca tek seferlik hediye olarak ücretsiz kullanabiliyor. Pakette ücretsiz plana göre 2 kat yüksek limitli Gemini (Gemini 4 Hydrogen), Gmail/Takvim/Meet içinde doğrudan Gemini, Gemini Notebook, Google Flow ve Google Fotoğraflar, Drive ile Gmail ortak kullanımında 400 GB bulut depolama yer alıyor."
+    },
+    {
+      "type": "link",
+      "label": "Resmî Turkcell Google AI Plus Kampanya Sayfası",
+      "url": "https://www.turkcell.com.tr/kampanyalar/mobil-hat-data-hatti-kampanyalari/marka-kampanyalari/google-ai-plus-kampanyasi"
+    },
+    {
+      "type": "link",
+      "label": "Google AI Plus (Gemini) Resmî Bilgi Sayfası",
+      "url": "https://gemini.google/tr/about/?hl=tr"
+    },
+    {
+      "type": "h2",
+      "text": "3 Adımda Nasıl Aktif Edilir?"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Turkcell uygulamasını aç ve alt menüden Hediyeler sekmesine gir.",
+        "\"6 Ay Google AI Plus Hediyen\" kartına dokunup Hediyeyi Al seçeneğini tıkla ve Google One kullanım koşullarını onayla.",
+        "SMS ile gelen aktivasyon bağlantısını aç, kişisel @gmail.com hesabınla giriş yap ve Planı etkinleştir butonuna bas."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Faturaya Yansır mı? Mevcut Aboneler Ne Yapmalı?"
+    },
+    {
+      "type": "p",
+      "text": "6 ay sonunda otomatik ücretlendirme veya yenileme yapılmaz, erken iptal bedeli yoktur. Dilediğin zaman 2200'a IPTAL GOOGLEAI yazıp SMS göndererek kampanyayı iptal edebilirsin. Kampanya her Turkcell hattı ve her kişisel @gmail.com hesabı için 1 kez geçerlidir (Google Workspace iş/okul hesapları ve Family Link hesapları kapsam dışıdır)."
+    },
+    {
+      "type": "tip",
+      "text": "Mevcut Google Play aboneliğin varsa aktivasyon sırasında otomatik iptal edilir ve kalan dönem için orantılı iade yapılabilir. Ancak mevcut aboneliğin Apple App Store üzerindense çift çekim olmaması için Apple Ayarlar > Abonelikler bölümünden manuel olarak iptal etmelisin. Başka birinin Google One aile grubuna üyeysen aile grubundan çıkman veya farklı bir kişisel @gmail.com hesabı kullanman gerekir (aile yöneticisi doğrudan aktive edebilir)."
+    }
+  ]
+}
