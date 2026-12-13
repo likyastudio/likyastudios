@@ -18,11 +18,11 @@ const og = (name: string) => `/og/${name}.jpg`;
 
 export const seoEntries: Record<string, SeoEntry> = {
   "/": {
-    title: "Likya Studios — Web Sitesi, Mobil Uygulama, Oyun ve Video | Antalya",
+    title: "Likya Studios | Antalya Web, Mobil Uygulama ve Oyun",
     description:
-      "Antalya'dan işletmenize web sitesi, mobil uygulama, oyun, video prodüksiyon ve yapay zekâ çözümleri. Tasarımdan yayına tek ekip. Hemen teklif alın.",
-    ogTitle: "Likya Studios — Websites, Apps, Games & Video",
-    ogDescription: "Websites, mobile apps, games, video production and AI solutions for your business, from one team in Antalya.",
+      "Antalya'da web sitesi, mobil uygulama, oyun, video ve yapay zekâ çözümleri üreten bağımsız stüdyo. Ürünlerimizi keşfedin, projeniz için teklif alın.",
+    ogTitle: "Likya Studios — Fikirden Dijital Deneyime",
+    ogDescription: "Web, mobil uygulama, oyun, video ve yapay zekâ: Antalya'dan tek ekiple. Stüdyo ürünlerimizi ve Likya Games tarayıcı oyunlarını keşfedin.",
     image: og("likya-studios-2"),
   },
   "/isletmeler": {
@@ -35,11 +35,11 @@ export const seoEntries: Record<string, SeoEntry> = {
     image: og("likya-studios-2"),
   },
   "/projects": {
-    title: "Kendi Ürünlerimiz — Likya Studios",
+    title: "Oyunlar ve Mobil Uygulamalar | Likya Studios",
     description:
-      "Likya Studios tarafından geliştirilen mobil uygulamaları, oyunları ve yapay zekâ destekli dijital ürünleri keşfedin.",
-    ogTitle: "Projects by Likya Studios",
-    ogDescription: "Explore apps, games and AI products built at Likya Studios.",
+      "Likya Studios'un oyunlarını, mobil uygulamalarını ve deneysel projelerini keşfedin. Likya Batak, AstroSync ve Likya Games ile stüdyomuzun ürünlerini tanıyın.",
+    ogTitle: "Likya Studios — Oyunlar, Uygulamalar ve Deneyler",
+    ogDescription: "Kendi ürünlerimizle tanışın: Likya Batak, AstroSync ve Likya Games. Geliştirme aşamasındaki projeleri inceleyin, tarayıcı oyunlarını deneyin.",
   },
   "/projects/likya-batak": {
     title: "Likya Batak — Modern Batak Game | Likya Studios",
@@ -86,11 +86,12 @@ export const seoEntries: Record<string, SeoEntry> = {
     image: og("antalya-ai"),
   },
   "/about": {
-    title: "Hakkımızda — Likya Studios | Antalya Dijital Stüdyo",
+    title: "Hakkımızda | Likya Studios — Antalya Dijital Stüdyo",
     description:
-      "Likya Studios, Antalya'da işletmeler için web sitesi, mobil uygulama, oyun, video ve yapay zekâ çözümleri üreten bağımsız bir dijital stüdyodur.",
+      "Antalya'daki bağımsız dijital stüdyo Likya Studios'u tanıyın. Web sitesi, mobil uygulama, oyun, video ve yapay zekâ projelerini tek ekiple geliştiriyoruz.",
+    ogTitle: "Likya Studios — Antalya'dan, İşinize Özel",
     ogDescription:
-      "Independent technology studio building apps, games and AI products from Antalya, Türkiye.",
+      "Akdeniz'den ilham alan bağımsız stüdyomuz; tasarımı, kodu ve içeriği bir araya getirerek işletmelere dijital deneyimler ve kendi ürünlerini geliştiriyor.",
     image: og("likya-studios-2"),
   },
   "/journal": {
@@ -102,11 +103,11 @@ export const seoEntries: Record<string, SeoEntry> = {
     image: og("likya-studios-2"),
   },
   "/contact": {
-    title: "Teklif Al — Likya Studios | Web Sitesi, Uygulama, Oyun, Video",
+    title: "İletişim ve Proje Teklifi | Likya Studios",
     description:
-      "Web sitesi, mobil uygulama, oyun veya video projeniz için Likya Studios'tan teklif alın. İhtiyacınızı anlatın, size e-posta ile dönelim.",
-    ogTitle: "Get a Quote — Likya Studios",
-    ogDescription: "Tell us about your website, app, game or video project and get a quote from Likya Studios in Antalya.",
+      "Web sitesi, mobil uygulama, oyun, video veya yapay zekâ projenizi Likya Studios'a anlatın. İletişim formundan ya da e-posta ile proje teklifi isteyin.",
+    ogTitle: "Likya Studios — Projenizi Konuşalım",
+    ogDescription: "İhtiyacınızı paylaşın; kapsamı, süreyi ve fiyatı birlikte netleştirelim. Formdan veya likyastudios@gmail.com adresinden bize ulaşın.",
     image: og("likya-studios-2"),
   },
   "/support": {
@@ -118,11 +119,11 @@ export const seoEntries: Record<string, SeoEntry> = {
     image: og("likya-studios-2"),
   },
   "/privacy": {
-    title: "Gizlilik Politikası — Likya Studios",
+    title: "Gizlilik Politikası | Likya Studios",
     description:
-      "Likya Studios web sitesi, iletişim formu, Antalya AI ve Google Maps kullanımında kişisel verilerin nasıl işlendiğini öğrenin.",
-    ogTitle: "Likya Studios Gizlilik Politikası",
-    ogDescription: "Likya Studios hizmetlerinde veri işleme, saklama, aktarım ve kullanıcı hakları hakkında güncel bilgiler.",
+      "Likya Studios sitesinde iletişim formu, Antalya AI, Google Maps ve rızaya bağlı analitik için veri işleme, saklama ve gizlilik haklarınızı öğrenin.",
+    ogTitle: "Likya Studios — Gizlilik ve Kişisel Veriler",
+    ogDescription: "Web sitemizde hangi veriler işlenir, nasıl saklanır ve haklarınızı nasıl kullanabilirsiniz? Gizlilik politikamızı inceleyin.",
   },
   "/privacy/likya-batak": {
     title: "Likya Batak — Gizlilik Politikası | Likya Studios",
