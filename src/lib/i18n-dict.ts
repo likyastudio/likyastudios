@@ -39,7 +39,7 @@ export const DICT: Record<string, [string, string]> = {
   "Birlikte Üretelim": ["Birlikte Üretelim", "Let’s Build Together"],
   "Likya Studios Instagram hesabı (yeni sekmede açılır)": ["Likya Studios Instagram hesabı (yeni sekmede açılır)", "Likya Studios on Instagram (opens in a new tab)"],
   "Kadim Anadolu YouTube kanalımız (yeni sekmede açılır)": ["Kadim Anadolu YouTube kanalımız (yeni sekmede açılır)", "Our Kadim Anadolu YouTube channel (opens in a new tab)"],
-  "Tarayıcıda oynanan 26 mini oyun tek yerde: refleks, zekâ, strateji ve parti oyunları. İndirme ve kayıt gerekmez.": ["Tarayıcıda oynanan 26 mini oyun tek yerde: refleks, zekâ, strateji ve parti oyunları. İndirme ve kayıt gerekmez.", "26 browser mini games in one place: reflex, puzzle, strategy and party games. No download or sign-up needed."],
+  // 35+ mini oyun çevirisi src/lib/i18n-shared.ts (SHARED_DICT) üzerinden gelir.
   "Oyun Arenası": ["Oyun Arenası", "Game Arena"],
   "Likya Games'i Oyna": ["Likya Games'i Oyna", "Play Likya Games"],
   "Oynanabilir": ["Oynanabilir", "Playable"],

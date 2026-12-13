@@ -7,6 +7,7 @@ import { formatJournalDate } from "@/data/journal";
 import { findPromptPage, padNumber, promptPath } from "@/data/prompts";
 import { StudioPage } from "@/components/studio/site-shell";
 import { PromptBlocks, PROMPT_BRAND as B } from "@/components/studio/prompt-blocks";
+import { PromptConversionBand } from "@/components/studio/prompt-conversion-band";
 
 export const Route = createFileRoute("/prompt/$slug")({
   // /prompt/22 gibi numaralı bağlantılar da çalışır; SEO her zaman slug'lı adresi kullanır.
@@ -62,7 +63,8 @@ function PromptPageView() {
           </header>
           <PromptBlocks blocks={page.blocks} />
         </article>
-        <section className="mx-auto max-w-2xl px-5 pb-24 md:px-6">
+        <section className="mx-auto max-w-2xl space-y-6 px-5 pb-24 md:px-6">
+          <PromptConversionBand />
           <div
             className="flex flex-col items-start gap-4 rounded-[1.75rem] p-6 md:flex-row md:items-center md:justify-between md:p-7"
             style={{ background: `linear-gradient(135deg, ${B.night}, ${B.sea})`, color: B.cream }}

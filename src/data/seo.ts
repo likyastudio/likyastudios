@@ -18,7 +18,7 @@ const og = (name: string) => `/og/${name}.jpg`;
 
 export const seoEntries: Record<string, SeoEntry> = {
   "/": {
-    title: "Likya Studios — Web Sitesi, Mobil Uygulama, Oyun ve Video | Antalya",
+    title: "Likya Studios — Web, Uygulama, Oyun & Video | Antalya",
     description:
       "Antalya'dan işletmenize web sitesi, mobil uygulama, oyun, video prodüksiyon ve yapay zekâ çözümleri. Tasarımdan yayına tek ekip. Hemen teklif alın.",
     ogTitle: "Likya Studios — Websites, Apps, Games & Video",

@@ -19,4 +19,11 @@ export const SHARED_DICT: Record<string, [string, string]> = {
   "Combo sistemi": ["Combo sistemi", "Combo system"],
   "15 saniye": ["15 saniye", "15 seconds"],
   "Tarayıcı": ["Tarayıcı", "Browser"],
+  "Tarayıcıda oynanan 35+ mini oyun tek yerde: refleks, zekâ, strateji ve parti oyunları. İndirme ve kayıt gerekmez.": ["Tarayıcıda oynanan 35+ mini oyun tek yerde: refleks, zekâ, strateji ve parti oyunları. İndirme ve kayıt gerekmez.", "35+ browser mini games in one place: reflex, puzzle, strategy and party games. No download or sign-up needed."],
+  "İŞLETMENİZ İÇİN HAZIR ÇÖZÜMLER": ["İŞLETMENİZ İÇİN HAZIR ÇÖZÜMLER", "READY SOLUTIONS FOR YOUR BUSINESS"],
+  "Bu araçları işletmeniz için kuralım.": ["Bu araçları işletmeniz için kuralım.", "Let us build this for your business."],
+  "Restoran ve kafeler için QR menü ve web sitesi (Likya Menü) ya da markanıza özel web, uygulama ve yapay zekâ çözümleri için hemen ulaşın.": ["Restoran ve kafeler için QR menü ve web sitesi (Likya Menü) ya da markanıza özel web, uygulama ve yapay zekâ çözümleri için hemen ulaşın.", "Get a QR menu and website for your restaurant or café (Likya Menü), or reach out for custom web, app and AI solutions for your brand."],
+  "Likya Menü'yü İncele": ["Likya Menü'yü İncele", "Explore Likya Menü"],
+  "WhatsApp'tan Teklif Al": ["WhatsApp'tan Teklif Al", "Get a Quote on WhatsApp"],
+  "İletişim Formu": ["İletişim Formu", "Contact Form"],
 };

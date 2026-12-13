@@ -7,6 +7,7 @@ import { padNumber, sortedPromptPages } from "@/data/prompts";
 import { PageHero, StudioPage } from "@/components/studio/site-shell";
 import { Reveal } from "@/components/studio/reveal";
 import { PROMPT_BRAND as B } from "@/components/studio/prompt-blocks";
+import { PromptConversionBand } from "@/components/studio/prompt-conversion-band";
 
 export const Route = createFileRoute("/prompt/")({
   head: () => seoHead("/prompt"),
@@ -27,7 +28,7 @@ function PromptIndexPage() {
             "Instagram videolarımızda kullandığımız promptlar, araç linkleri ve adımlar burada. Kopyala, yapıştır, dene.",
           )}
         />
-        <section className="relative z-10 mx-auto grid max-w-6xl gap-5 px-6 pb-24 md:grid-cols-2 lg:grid-cols-3">
+        <section className="relative z-10 mx-auto grid max-w-6xl gap-5 px-6 pb-12 md:grid-cols-2 lg:grid-cols-3">
           {pages.map((page, index) => (
             <Reveal key={page.slug} delay={index * 80}>
               <Link
@@ -62,6 +63,9 @@ function PromptIndexPage() {
               </Link>
             </Reveal>
           ))}
+        </section>
+        <section className="relative z-10 mx-auto max-w-6xl px-6 pb-24">
+          <PromptConversionBand />
         </section>
       </main>
     </StudioPage>

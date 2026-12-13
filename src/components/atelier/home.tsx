@@ -347,7 +347,7 @@ const LABS: Bi<{ label: string; headline: Seg[]; cards: Lab[]; all: string }> = 
       { badge: "Game", title: "Likya Batak", body: "A card game bringing classic Batak to the modern mobile table. Google Play closed testing.", href: "/projects/likya-batak" },
       { badge: "App", title: "AstroSync", body: "An app connecting sky data with a personal astronomy experience. Google Play closed testing.", href: "/projects/astrosync" },
       { badge: "Video · Social", title: "Our Video Channels", body: "FoodBalls TV and Akılalmaz Klipler: our channels where we make short videos for Instagram and YouTube.", href: SOCIAL_HREF },
-      { badge: "Arena", title: "Likya Game Arena", body: "26 browser games in one place: reflex, puzzle and party games. No download, no sign-up, completely free.", href: GAMES_URL, external: true },
+      { badge: "Arena", title: "Likya Game Arena", body: "35+ browser games in one place: reflex, puzzle and party games. No download, no sign-up, completely free.", href: GAMES_URL, external: true },
       { badge: "AI", title: "Antalya AI", body: "Explore Antalya on the map and build a personal trip plan with AI.", href: "/labs/antalya-ai" },
       { badge: "B2B · Training", title: "Bar Akademi", body: "A trilingual (TR/EN/RU) service-training portal for resort bar teams: drink knowledge, service phrases and quizzes at their own pace.", href: BAR_AKADEMI_URL, external: true },
     ],

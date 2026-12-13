@@ -37,7 +37,7 @@ export function GamesFeature({ hero = false }: { hero?: boolean }) {
         <article className="flex flex-col justify-center border-t border-frost/15 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
           <p className="font-mono text-[11px] text-mint">{t("Oynanabilir")} / {t("Tarayıcı oyunu")}</p>
           <h3 className="mt-5 font-display text-3xl font-semibold md:text-4xl">{t("Oyun Arenası")}</h3>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{t("Tarayıcıda oynanan 26 mini oyun tek yerde: refleks, zekâ, strateji ve parti oyunları. İndirme ve kayıt gerekmez.")}</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{t("Tarayıcıda oynanan 35+ mini oyun tek yerde: refleks, zekâ, strateji ve parti oyunları. İndirme ve kayıt gerekmez.")}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild className="h-11 bg-mint text-primary-foreground hover:bg-mint/90"><a href="https://games.likyastudios.live/" target="_blank" rel="noopener noreferrer"><Gamepad2 />{t("Şimdi Oyna")}</a></Button>
           </div>
