@@ -64,4 +64,10 @@
   <url><loc>https://likyastudios.live/delete-account/astrosync</loc></url>
   <url><loc>https://likyastudios.live/press</loc></url>
   <url><loc>https://likyastudios.live/brand</loc></url>
+  <url>
+    <loc>https://likyastudios.live/prompt/turkcell-gemini-plus</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
