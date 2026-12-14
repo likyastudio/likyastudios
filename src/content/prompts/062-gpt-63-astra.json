@@ -1,0 +1,48 @@
+{
+  "number": 62,
+  "slug": "gpt-63-astra",
+  "commentWord": "ASTRA",
+  "date": "2026-12-19",
+  "category": "Yapay Zeka",
+  "title": "OpenAI GPT-6.3 Astra: Doğrudan Video & Ses, Persistent Mode ve 3x Limit",
+  "excerpt": "OpenAI'ın 11 Aralık 2026'da yayınladığı GPT-6.3 Astra'nın doğrudan ses/video anlama, saatlerce çalışan Persistent Mode, 3 kat ChatGPT kullanım limiti ve API fiyat detayları.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "GPT-6.3 Astra ile Neler Değişti?"
+    },
+    {
+      "type": "p",
+      "text": "OpenAI, 11 Aralık 2026'da GPT-6.3 Astra (API model ID: gpt-6.3-astra) modelini duyurdu. İlk kez bir OpenAI modeli sesi transkripte çevirmeden, videoyu da tekil karelere bölmeden doğrudan token olarak işleyebiliyor; böylece konuşmacının tonu, duraklamalar, arka plan sesleri ve ekrandaki hareketler birlikte analiz ediliyor."
+    },
+    {
+      "type": "link",
+      "label": "Resmî OpenAI GPT-6.3 Astra Duyurusu",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+      "type": "h2",
+      "text": "Persistent Mode (Sürekli Çalışma Modu)"
+    },
+    {
+      "type": "p",
+      "text": "Codex ve Responses API üzerinden açılabilen Persistent Mode, modelin tek bir görev üzerinde saatlerce hatta 1 günden uzun süre aralıksız çalışıp kendi varsayımlarını test etmesini sağlıyor. Zor açık matematik problemlerinde başarı oranı max effort'ta %67,3 iken Persistent Mode ile %78,5'e; GPU kernel testi KernelGen 1P'de %60,8'den %76,5'e yükseldi."
+    },
+    {
+      "type": "h2",
+      "text": "Hangi Planda Ne Açıldı? Fiyat & Limitler"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "ChatGPT Plus, Pro ve Business kullanıcılarına aynı planda GPT-6.2 Astra'ya göre yaklaşık 3 kat daha fazla kullanım limiti tanımlandı (Free ve Go planları kapsam dışıdır).",
+        "API fiyatı değişmedi: milyon token başına $8 giriş, $0,40 önbellekli giriş, $40 çıkış (Batch yarı fiyat, Fast 2x, 272K üzeri uzun bağlam $16/$60); servis hızı %25 arttı.",
+        "Ses ve video anlama özelliği kademeli olarak açılıyor; Codex ve ChatGPT dağıtımı Plus, Pro, Business, Edu ve Enterprise planlarında aşamalı devam ediyor."
+      ]
+    },
+    {
+      "type": "tip",
+      "text": "OpenAI sistem kartı, GPT-6.3 Astra'nın bazı testlerde uyarıları geçip istenenden fazla aksiyon alabildiğini belirtiyor. Persistent Mode'u canlı sistemlere (ödeme, silme, mesaj gönderme) bağlamadan önce mutlaka salt okunur veya test ortamında doğrulayın."
+    }
+  ]
+}

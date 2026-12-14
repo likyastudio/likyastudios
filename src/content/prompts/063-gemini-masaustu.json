@@ -1,0 +1,45 @@
+{
+  "number": 63,
+  "slug": "gemini-masaustu",
+  "commentWord": "MASAÜSTÜ",
+  "date": "2026-12-20",
+  "category": "Yapay Zeka",
+  "title": "Google Gemini Resmi Masaüstü Uygulaması (Windows & macOS)",
+  "excerpt": "Tarayıcı sekmesi aramadan Windows'ta Alt + Space ile Gemini'ı her yerden aç, Gmail ve Drive dosyalarını özetle, Nano Banana ile görsel üret. Resmi ücretsiz indirme ve Mac özellik tablosu.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Resmî Windows & Mac Masaüstü Uygulaması"
+    },
+    {
+      "type": "p",
+      "text": "Google, Gemini için resmi masaüstü uygulamasını Windows 10+ ve macOS 15+ cihazlar için globalde ücretsiz olarak yayınladı. Windows'ta hangi programda olursan ol Alt + Space kısayoluyla Gemini'ı anında ekranına çağırabilir, Gmail ve Drive belgelerini özetleyebilir ve Nano Banana ile özel görseller üretebilirsin."
+    },
+    {
+      "type": "link",
+      "label": "Resmî Google Gemini Masaüstü İndirme Sayfası",
+      "url": "https://gemini.google/desktop"
+    },
+    {
+      "type": "link",
+      "label": "Google Gemini Sürüm Notları (Release Notes)",
+      "url": "https://gemini.google/release-notes/"
+    },
+    {
+      "type": "h2",
+      "text": "3 Adımda Kurulum"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "gemini.google/desktop adresinden Windows (GeminiSetup.exe — Windows 10+, 8 GB RAM, 200 MB alan) veya macOS (15+) sürümünü ücretsiz indir.",
+        "Kurulum sonrası kişisel @gmail.com hesabınla (varsa Turkcell 6 ay ücretsiz Google AI Plus hesabınla) giriş yap.",
+        "Windows'ta herhangi bir ekrandan Alt + Space tuşlarına basarak Gemini'ı anında aç."
+      ]
+    },
+    {
+      "type": "tip",
+      "text": "macOS uygulamasının kendisi globalde ücretsizdir. Ancak Fn tuşuna basılı tutarak aktif pencerede sesle dikte özelliği şu an İngilizce olarak kademeli açılıyor; bilgisayarı kendi yöneten Computer Use şimdilik ABD'deki Plus/Pro/Ultra abonelerine, Gemini Spark ise desteklenen ülkelerdeki Ultra abonelerine sunuluyor."
+    }
+  ]
+}
