@@ -1,0 +1,59 @@
+{
+  "number": 64,
+  "slug": "docling",
+  "commentWord": "DOCLING",
+  "date": "2026-12-18",
+  "category": "GitHub keşfi",
+  "title": "Docling: PDF Tablolarını Bozulmadan Markdown ve JSON'a Çeviren Ücretsiz Açık Kaynak YZ",
+  "excerpt": "Linux Foundation bünyesindeki MIT lisanslı Docling ile karmaşık PDF tabloları, Word, Excel, sunum, görsel ve ses dosyalarını tamamen yerel olarak temiz Markdown ve JSON formatına çevir.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Docling Nedir ve Neler Yapar?"
+    },
+    {
+      "type": "p",
+      "text": "IBM Research Zurich tarafından başlatılan ve LF AI & Data Foundation (Linux Foundation) çatısı altında geliştirilen MIT lisanslı Docling; PDF, DOCX, PPTX, XLSX, HTML, EPUB, görseller ve ses dosyalarını sayfa düzenini, okuma sırasını, karmaşık tabloları, formülleri ve kod bloklarını bozmadan temiz Markdown, HTML veya JSON'a çevirir. Tamamen kendi bilgisayarında yerel olarak çalışır; hassas belgelerin cihazından çıkmaz ve bulut OCR ücreti yoktur."
+    },
+    {
+      "type": "link",
+      "label": "Resmî Docling GitHub Deposu (docling-project/docling)",
+      "url": "https://github.com/docling-project/docling"
+    },
+    {
+      "type": "link",
+      "label": "Docling Resmî Web Sitesi & Dokümantasyon",
+      "url": "https://docling.ai/"
+    },
+    {
+      "type": "link",
+      "label": "Docling Kurulum ve OCR Rehberi",
+      "url": "https://docling-project.github.io/docling/getting_started/installation/"
+    },
+    {
+      "type": "h2",
+      "text": "3 Adımda Kurulum ve İlk Dönüştürme"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Python 3.10 veya üzeri bir ortamda tek komutla kur: pip install docling (veya uv ile: uv add docling). macOS, Linux ve Windows'ta çalışır.",
+        "Komut satırından herhangi bir PDF'i veya URL'yi doğrudan Markdown ve JSON'a çevir: docling rapor.pdf --to md --to json (tüm klasör için: docling ./belgeler --to md --output ./cikti).",
+        "Claude ve diğer yapay zekâ ajanlarına doğrudan belge okutmak için yerleşik Docling MCP sunucusunu veya yerel API için docling-serve paketini bağla."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Hazır Python Kullanım Örneği"
+    },
+    {
+      "type": "prompt",
+      "label": "Python ile PDF'i Temiz Markdown'a Çevirme",
+      "text": "from docling.document_converter import DocumentConverter\n\nconverter = DocumentConverter()\nresult = converter.convert(\"rapor.pdf\")\nprint(result.document.export_to_markdown())"
+    },
+    {
+      "type": "tip",
+      "text": "Docling modelleri ilk çalıştırmada bir kez indirilir ve önbelleğe alınır; sonrasında internet olmadan bile tamamen çevrimdışı çalışabilir. Taranmış belgeler için yerleşik OCR motorları (RapidOCR, Tesseract vb.) ve görsel dil modelleri (GraniteDocling) desteklenir. Yerel kullanım tamamen ücretsizdir; yalnızca harici bir bulut LLM/API bağlarsan kendi API kredin kullanılır."
+    }
+  ]
+}
