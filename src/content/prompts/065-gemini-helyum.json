@@ -1,0 +1,56 @@
+{
+  "number": 65,
+  "slug": "gemini-helyum",
+  "commentWord": "HELYUM",
+  "date": "2026-12-19",
+  "category": "Yapay Zeka",
+  "title": "Google Gemini Helium: %40 Daha Az Token, %30 Ucuz Kodlama ve Ücretsiz Erişim",
+  "excerpt": "Google'ın 18 Aralık 2026'da yayınladığı ve ücretsiz hesaplar dahil herkese açtığı Gemini Helium'un tüm özellikleri, 5 düşünme seviyesi, Google Antigravity /swarm paralel ajanları ve API fiyat tablosu.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Gemini Helium Nedir?"
+    },
+    {
+      "type": "p",
+      "text": "Google, 18 Aralık 2026'da Gemini uygulamasındaki günlük hızlı model Gemini Hydrogen'in yerine Gemini Helium'u (API model ID: gemini-helium) getirdi. Ücretsiz hesaplar dahil tüm kullanıcılar Web, Android, iOS, Chrome ve macOS masaüstü uygulamasında hemen deneyebiliyor."
+    },
+    {
+      "type": "link",
+      "label": "Resmî Google Blog: Introducing Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    {
+      "type": "link",
+      "label": "Gemini Uygulamasında Ücretsiz Dene",
+      "url": "https://gemini.google.com/"
+    },
+    {
+      "type": "link",
+      "label": "Google AI Studio — Gemini Helium Dokümantasyonu",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-helium"
+    },
+    {
+      "type": "link",
+      "label": "Google DeepMind Model Kartı",
+      "url": "https://deepmind.google/models/model-cards/gemini-helium/"
+    },
+    {
+      "type": "h2",
+      "text": "Öne Çıkan Yenilikler"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Hız ve Verimlilik: Gemini Hydrogen'e göre %40'tan fazla daha az çıkış tokenı harcayarak daha yüksek doğruluk sağlar; canlı kodlama maliyetlerini %30'a kadar düşürür.",
+        "5 Düşünme Seviyesi & 1M Hafıza: minimal, low, medium, high (varsayılan) ve xhigh düşünme modları, 1 milyon token bağlam penceresi ve otomatik video/ses işleme desteği sunar.",
+        "Paralel Ajanlar (/swarm): Google Antigravity üzerinde birden fazla Helium ajanı aynı anda paralel çalışarak büyük kod tabanlarını tarayıp görev tamamlayabilir.",
+        "API Fiyatı: Milyon token başına $1,50 giriş, $7,50 çıkış (önbellek okuma $0,075; Batch API yarı fiyat: $0,75 / $3,75)."
+      ]
+    },
+    {
+      "type": "tip",
+      "text": "Gemini uygulamasında Free, Google AI Plus, Pro ve Ultra kullanıcılarının tamamı Helium'a erişebiliyor. Google Arama'daki AI Mode ve Google Workspace (Docs, Sheets, Slides, Apps Script) entegrasyonları ise Pro/Ultra ve uygun Workspace planlarına kademeli olarak açılıyor."
+    }
+  ]
+}
